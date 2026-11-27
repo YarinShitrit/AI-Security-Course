@@ -1,0 +1,477 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Fri, 27 Nov 2026 15:21:06",
+	"created": "2026-11-27T15:21:06.262069597Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "66"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "33"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8080",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "100"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8080",
+			"@host": "host.docker.internal",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10105",
+					"alertRef": "10105-1",
+					"alert": "Authentication Credentials Captured",
+					"name": "Authentication Credentials Captured",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>An insecure authentication mechanism is in use. This allows an attacker on the network access to the userid and password of the authenticated user. For Basic Authentication, the attacker must merely monitor the network traffic until a Basic Authentication request is received, and then base64 decode the username and password. For Digest Authentication, the attacker has access to the username, and possibly also the password, if the hash (including a nonce) can be successfully cracked, or if a Man-In-The-Middle attack is mounted.</p><p>The attacker eavesdrops on the network until an authentication has completed.</p>",
+					"instances":[ 
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Case (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "35",
+							"uri": "http://host.docker.internal:8080/api/v1/Email?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Email (maxSize,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Email?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "38",
+							"uri": "http://host.docker.internal:8080/api/v1/GlobalSearch?q=Acme&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/GlobalSearch (maxSize,q)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/GlobalSearch?q=Acme&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "30",
+							"uri": "http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle?textFilter=test&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/KnowledgeBaseArticle (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle?textFilter=test&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Lead (maxSize,orderBy,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "16",
+							"uri": "http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Opportunity (maxSize,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "44",
+							"uri": "http://host.docker.internal:8080/api/v1/Stream?maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Stream (maxSize)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Stream?maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "26",
+							"uri": "http://host.docker.internal:8080/api/v1/Task?orderBy=name&order=asc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Task (maxSize,order,orderBy)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/Task?orderBy=name&order=asc&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:8080/api/v1/User?textFilter=admin&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/User (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[GET] [http://host.docker.internal:8080/api/v1/User?textFilter=admin&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "46",
+							"uri": "http://host.docker.internal:8080/api/v1/Account",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account ()({name,website,description})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/Account] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "58",
+							"uri": "http://host.docker.internal:8080/api/v1/Case",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Case ()({name,description})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/Case] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "59",
+							"uri": "http://host.docker.internal:8080/api/v1/Contact",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Contact ()({firstName,lastName})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/Contact] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "56",
+							"uri": "http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/KnowledgeBaseArticle ()({name,body,isHtml})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "57",
+							"uri": "http://host.docker.internal:8080/api/v1/Lead",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Lead ()({firstName,lastName,status})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/Lead] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						},
+						{
+							"id": "48",
+							"uri": "http://host.docker.internal:8080/api/v1/Note",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Note ()({type,post})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "[POST] [http://host.docker.internal:8080/api/v1/Note] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass]."
+						}
+					],
+					"count": "17",
+					"systemic": false,
+					"solution": "<p>Use HTTPS, and use a secure authentication mechanism that does not transmit the userid or password in an un-encrypted fashion. In particular, avoid use of the Basic Authentication mechanism, since this trivial obfuscation mechanism is easily broken.</p>",
+					"otherinfo": "<p>[GET] [http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20] uses insecure authentication mechanism [Basic], revealing username [admin] and password [admin-lab-pass].</p>",
+					"reference": "<p>https://owasp.org/www-community/attacks/Brute_force_attack</p><p>https://en.wikipedia.org/wiki/Digest_access_authentication</p>",
+					"cweid": "287",
+					"wascid": "1",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10036",
+					"alertRef": "10036-2",
+					"alert": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>The web/application server is leaking version information via the \"Server\" HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Case (maxSize,textFilter)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Contact (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Opportunity (maxSize,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Apache/2.4.71 (Debian)",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the \"Server\" header or provide generic details.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://httpd.apache.org/docs/current/mod/core.html#servertokens</p><p>https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "X-App-Timestamp",
+							"attack": "",
+							"evidence": "1795790511",
+							"otherinfo": "1795790511, which evaluates to: 2026-11-27 14:41:51."
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,textFilter)",
+							"method": "GET",
+							"param": "X-App-Timestamp",
+							"attack": "",
+							"evidence": "1795790511",
+							"otherinfo": "1795790511, which evaluates to: 2026-11-27 14:41:51."
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Case (maxSize,textFilter)",
+							"method": "GET",
+							"param": "X-App-Timestamp",
+							"attack": "",
+							"evidence": "1795790511",
+							"otherinfo": "1795790511, which evaluates to: 2026-11-27 14:41:51."
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Contact (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "X-App-Timestamp",
+							"attack": "",
+							"evidence": "1795790511",
+							"otherinfo": "1795790511, which evaluates to: 2026-11-27 14:41:51."
+						},
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Lead (maxSize,orderBy,textFilter)",
+							"method": "GET",
+							"param": "X-App-Timestamp",
+							"attack": "",
+							"evidence": "1795790511",
+							"otherinfo": "1795790511, which evaluates to: 2026-11-27 14:41:51."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1795790511, which evaluates to: 2026-11-27 14:41:51.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Account (maxSize,textFilter)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Case (maxSize,textFilter)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Contact (maxSize,order,orderBy,select,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20",
+							"nodeName": "http:\/\/host.docker.internal:8080\/api\/v1\/Opportunity (maxSize,where[0][attribute],where[0][type],where[0][value])",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

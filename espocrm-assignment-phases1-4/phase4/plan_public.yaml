@@ -1,0 +1,80 @@
+# OWASP ZAP Automation Framework — UNAUTHENTICATED/PUBLIC run against EspoCRM 10.1.4.
+# Seeds only the public surface: Lead Capture API and the public entry points.
+# No auth replacer. Active scan scoped to injection/XSS rules only.
+env:
+  contexts:
+    - name: espocrm-public
+      urls:
+        - "http://host.docker.internal:8080"
+      includePaths:
+        - "http://host.docker.internal:8080.*"
+  parameters:
+    failOnError: false
+    progressToStdout: true
+
+jobs:
+  - type: replacer
+    rules:
+      - description: content-type-json
+        matchType: req_header
+        matchString: Content-Type
+        matchRegex: false
+        replacementString: "application/json"
+        initiators: []
+
+  - type: requestor
+    requests:
+      # public Lead Capture API (apiKey + formId created via API beforehand)
+      - url: "http://host.docker.internal:8080/api/v1/LeadCapture/440017b9d5e003d9e210001cdeb0484c"
+        method: POST
+        data: '{"firstName":"Pub","lastName":"Lead","emailAddress":"pub@seed.test"}'
+      - url: "http://host.docker.internal:8080/api/v1/LeadCapture/form/10f3c0e54f78afba2"
+        method: POST
+        data: '{"firstName":"Pub","lastName":"Form","emailAddress":"pubform@seed.test"}'
+      # public entry points (query params are the vectors)
+      - url: "http://host.docker.internal:8080/?entryPoint=unsubscribe&id=seed&hash=seed"
+      - url: "http://host.docker.internal:8080/?entryPoint=confirmOptIn&id=seed"
+      - url: "http://host.docker.internal:8080/?entryPoint=eventConfirmation&id=seed&action=accept"
+      - url: "http://host.docker.internal:8080/?entryPoint=campaignUrl&id=seed&hash=seed&emailAddress=a@b.test"
+      - url: "http://host.docker.internal:8080/?entryPoint=campaignTrackOpened&id=seed&queueItemId=seed"
+      - url: "http://host.docker.internal:8080/?entryPoint=image&id=seed"
+      - url: "http://host.docker.internal:8080/?entryPoint=changePassword&id=seed"
+      - url: "http://host.docker.internal:8080/"
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: espocrm-public
+      maxScanDurationInMins: 15
+      policy: injxss
+    policyDefinition:
+      defaultStrength: medium
+      defaultThreshold: "off"
+      rules:
+        - {id: 40012, strength: medium, threshold: medium}
+        - {id: 40014, strength: medium, threshold: medium}
+        - {id: 40016, strength: medium, threshold: medium}
+        - {id: 40017, strength: medium, threshold: medium}
+        - {id: 40026, strength: medium, threshold: medium}
+        - {id: 40018, strength: medium, threshold: medium}
+        - {id: 40019, strength: medium, threshold: medium}
+        - {id: 40022, strength: medium, threshold: medium}
+        - {id: 90020, strength: medium, threshold: medium}
+        - {id: 90019, strength: medium, threshold: medium}
+        - {id: 90035, strength: medium, threshold: medium}
+        - {id: 90036, strength: medium, threshold: medium}
+        - {id: 40003, strength: medium, threshold: medium}
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap_public.json
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap_public.html

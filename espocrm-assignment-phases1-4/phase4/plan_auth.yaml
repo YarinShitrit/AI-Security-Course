@@ -1,0 +1,108 @@
+# OWASP ZAP Automation Framework — AUTHENTICATED run against EspoCRM 10.1.4.
+# App reached at host.docker.internal:8080 (ZAP runs in a container; app on host 127.0.0.1:8080).
+# A replacer injects HTTP Basic admin creds on every request; a requestor seeds the
+# authenticated attack surface; active scan is scoped to injection/XSS rules only.
+env:
+  contexts:
+    - name: espocrm
+      urls:
+        - "http://host.docker.internal:8080"
+      includePaths:
+        - "http://host.docker.internal:8080.*"
+  parameters:
+    failOnError: false
+    progressToStdout: true
+
+jobs:
+  - type: replacer
+    rules:
+      - description: basic-auth
+        matchType: req_header
+        matchString: Authorization
+        matchRegex: false
+        replacementString: "Basic YWRtaW46YWRtaW4tbGFiLXBhc3M="   # admin:admin-lab-pass
+        initiators: []
+      - description: content-type-json
+        matchType: req_header
+        matchString: Content-Type
+        matchRegex: false
+        replacementString: "application/json"
+        initiators: []
+
+  - type: requestor
+    requests:
+      # ---- list / search endpoints with real parameters for the scanner to mutate ----
+      - url: "http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Task?orderBy=name&order=asc&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle?textFilter=test&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Email?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/User?textFilter=admin&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/GlobalSearch?q=Acme&maxSize=20"
+      - url: "http://host.docker.internal:8080/api/v1/Stream?maxSize=20"
+      # ---- record create/update (JSON bodies for body-parameter mutation) ----
+      - url: "http://host.docker.internal:8080/api/v1/Note"
+        method: POST
+        data: '{"type":"Post","post":"zap-seed-note"}'
+      - url: "http://host.docker.internal:8080/api/v1/Account"
+        method: POST
+        data: '{"name":"ZAP Seed Account","website":"http://seed.test","description":"seed"}'
+      - url: "http://host.docker.internal:8080/api/v1/Contact"
+        method: POST
+        data: '{"firstName":"Zap","lastName":"Seed"}'
+      - url: "http://host.docker.internal:8080/api/v1/Lead"
+        method: POST
+        data: '{"firstName":"Zap","lastName":"Lead","status":"New"}'
+      - url: "http://host.docker.internal:8080/api/v1/Case"
+        method: POST
+        data: '{"name":"Zap Seed Case","description":"seed"}'
+      - url: "http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle"
+        method: POST
+        data: '{"name":"Zap Seed KB","body":"seed body","isHtml":true}'
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: espocrm
+      maxScanDurationInMins: 25
+      policy: injxss
+    policyDefinition:
+      defaultStrength: medium
+      defaultThreshold: "off"       # nothing runs unless explicitly enabled below
+      rules:
+        - {id: 40012, strength: medium, threshold: medium}   # Reflected XSS
+        - {id: 40014, strength: medium, threshold: medium}   # Persistent XSS
+        - {id: 40016, strength: medium, threshold: medium}   # Persistent XSS (prime)
+        - {id: 40017, strength: medium, threshold: medium}   # Persistent XSS (spider)
+        - {id: 40026, strength: medium, threshold: medium}   # DOM XSS
+        - {id: 40018, strength: medium, threshold: medium}   # SQL Injection
+        - {id: 40019, strength: medium, threshold: medium}   # SQLi - MySQL
+        - {id: 40020, strength: medium, threshold: medium}   # SQLi - Hypersonic
+        - {id: 40021, strength: medium, threshold: medium}   # SQLi - Oracle
+        - {id: 40022, strength: medium, threshold: medium}   # SQLi - PostgreSQL
+        - {id: 40027, strength: medium, threshold: medium}   # SQLi - MsSQL
+        - {id: 90020, strength: medium, threshold: medium}   # OS command injection
+        - {id: 90019, strength: medium, threshold: medium}   # Server-side code injection
+        - {id: 90035, strength: medium, threshold: medium}   # SSTI
+        - {id: 90036, strength: medium, threshold: medium}   # SSTI (blind)
+        - {id: 90021, strength: medium, threshold: medium}   # XPath injection
+        - {id: 90023, strength: medium, threshold: medium}   # XXE
+        - {id: 40003, strength: medium, threshold: medium}   # CRLF injection
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap_auth.json
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap_auth.html

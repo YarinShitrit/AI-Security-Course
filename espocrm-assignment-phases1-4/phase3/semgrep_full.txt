@@ -1,0 +1,96 @@
+Semgrep registry packs — 47 findings (EspoCRM 10.1.4, commit 87b51c7)
+======================================================================
+[detect-child-process] Gruntfile.js:425
+    Detected calls to child_process from a function argument `item`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] Gruntfile.js:434
+    Detected calls to child_process from a function argument `item`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] Gruntfile.js:443
+    Detected calls to child_process from a function argument `item`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:273
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:298
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:340
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:347
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:488
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:520
+    Detected calls to child_process from a function argument `versionFrom`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:558
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:565
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:566
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:581
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:587
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:843
+    Detected calls to child_process from a function argument `version`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:848
+    Detected calls to child_process from a function argument `version`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:869
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:876
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:877
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:878
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:879
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:899
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:914
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:915
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:916
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/diff.js:960
+    Detected calls to child_process from a function argument `dto`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[detect-child-process] js/scripts/prepare-lib-original.js:79
+    Detected calls to child_process from a function argument `it`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed.
+[github-actions-mutable-action-tag] .github/workflows/test-integration-pg.yml:40
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration-pg.yml:45
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration-pg.yml:51
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration-pg.yml:72
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration.yml:34
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration.yml:39
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration.yml:45
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test-integration.yml:72
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test.yml:33
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test.yml:36
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/test.yml:44
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/ts-check.yml:28
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[github-actions-mutable-action-tag] .github/workflows/ts-check.yml:31
+    GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.
+[npm-missing-minimum-release-age] .npmrc:1
+    This .npmrc does not set a minimum release age or sets it too low. Newly published packages can be malicious or unstable. Add `min-release-age = 7` to wait 7 days before resolving newly published package versions. Added in: v11.10 Reference: https://github.blog/changelog/2026-02-18-npm-bulk-trusted-publishing-config-and-script-security-now-generally-available/
+[tainted-filename] extension.php:50
+    File name based on user input risks server-side request forgery.
+[tainted-filename] extension.php:56
+    File name based on user input risks server-side request forgery.
+[tainted-filename] extension.php:71
+    File name based on user input risks server-side request forgery.
+[tainted-filename] upgrade.php:56
+    File name based on user input risks server-side request forgery.
+[tainted-filename] upgrade.php:62
+    File name based on user input risks server-side request forgery.
+[tainted-filename] upgrade.php:79
+    File name based on user input risks server-side request forgery.

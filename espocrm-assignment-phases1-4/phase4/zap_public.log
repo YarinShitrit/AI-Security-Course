@@ -1,0 +1,69 @@
+Found Java version 17.0.21
+Available memory: 15546 MB
+Using JVM args: -Xmx3886m
+269 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+352 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+353 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+353 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+353 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Nov 27, 2026 3:22:26 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job replacer set description = content-type-json
+Job replacer set matchType = req_header
+Job replacer set matchString = Content-Type
+Job replacer set matchRegex = false
+Job replacer set replacementString = application/json
+Job replacer set initiators = []
+Job requestor set url = http://host.docker.internal:8080/api/v1/LeadCapture/440017b9d5e003d9e210001cdeb0484c
+Job requestor set method = POST
+Job requestor set data = {"firstName":"Pub","lastName":"Lead","emailAddress":"pub@seed.test"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/LeadCapture/form/10f3c0e54f78afba2
+Job requestor set method = POST
+Job requestor set data = {"firstName":"Pub","lastName":"Form","emailAddress":"pubform@seed.test"}
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=unsubscribe&id=seed&hash=seed
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=confirmOptIn&id=seed
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=eventConfirmation&id=seed&action=accept
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=campaignUrl&id=seed&hash=seed&emailAddress=a@b.test
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=campaignTrackOpened&id=seed&queueItemId=seed
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=image&id=seed
+Job requestor set url = http://host.docker.internal:8080/?entryPoint=changePassword&id=seed
+Job requestor set url = http://host.docker.internal:8080/
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = espocrm-public
+Job activeScan set maxScanDurationInMins = 15
+Job activeScan set policy = injxss
+Job activeScan set defaultStrength = medium
+Job activeScan set defaultThreshold = off
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap_public.json
+Job report set template = traditional-html
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap_public.html
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/LeadCapture/440017b9d5e003d9e210001cdeb0484c
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/LeadCapture/form/10f3c0e54f78afba2
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=unsubscribe&id=seed&hash=seed
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=confirmOptIn&id=seed
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=eventConfirmation&id=seed&action=accept
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=campaignUrl&id=seed&hash=seed&emailAddress=a@b.test
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=campaignTrackOpened&id=seed&queueItemId=seed
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=image&id=seed
+Job requestor requesting URL http://host.docker.internal:8080/?entryPoint=changePassword&id=seed
+Job requestor requesting URL http://host.docker.internal:8080/
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job activeScan started
+Unrecognised active scan policy name for job activeScan : injxss
+Job activeScan finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap_public.json
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap_public.html
+Job report finished, time taken: 00:00:00
+Automation plan failures:
+	Unrecognised active scan policy name for job activeScan : injxss

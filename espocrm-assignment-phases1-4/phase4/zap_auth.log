@@ -1,0 +1,99 @@
+Found Java version 17.0.21
+Available memory: 15546 MB
+Using JVM args: -Xmx3886m
+250 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+305 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+305 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+305 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+305 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Nov 27, 2026 3:20:59 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job replacer set description = basic-auth
+Job replacer set matchType = req_header
+Job replacer set matchString = Authorization
+Job replacer set matchRegex = false
+Job replacer set replacementString = Basic YWRtaW46YWRtaW4tbGFiLXBhc3M=
+Job replacer set initiators = []
+Job replacer set description = content-type-json
+Job replacer set matchType = req_header
+Job replacer set matchString = Content-Type
+Job replacer set matchRegex = false
+Job replacer set replacementString = application/json
+Job replacer set initiators = []
+Job requestor set url = http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Task?orderBy=name&order=asc&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle?textFilter=test&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Email?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/User?textFilter=admin&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/GlobalSearch?q=Acme&maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Stream?maxSize=20
+Job requestor set url = http://host.docker.internal:8080/api/v1/Note
+Job requestor set method = POST
+Job requestor set data = {"type":"Post","post":"zap-seed-note"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/Account
+Job requestor set method = POST
+Job requestor set data = {"name":"ZAP Seed Account","website":"http://seed.test","description":"seed"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/Contact
+Job requestor set method = POST
+Job requestor set data = {"firstName":"Zap","lastName":"Seed"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/Lead
+Job requestor set method = POST
+Job requestor set data = {"firstName":"Zap","lastName":"Lead","status":"New"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/Case
+Job requestor set method = POST
+Job requestor set data = {"name":"Zap Seed Case","description":"seed"}
+Job requestor set url = http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle
+Job requestor set method = POST
+Job requestor set data = {"name":"Zap Seed KB","body":"seed body","isHtml":true}
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = espocrm
+Job activeScan set maxScanDurationInMins = 25
+Job activeScan set policy = injxss
+Job activeScan set defaultStrength = medium
+Job activeScan set defaultThreshold = off
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap_auth.json
+Job report set template = traditional-html
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap_auth.html
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Account?select=name,website,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=a&orderBy=name&order=asc&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Account?textFilter=Acme&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Contact?select=name,emailAddress&where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=lastName&where%5B0%5D%5Bvalue%5D=a&orderBy=createdAt&order=desc&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Lead?textFilter=Jane&orderBy=name&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Opportunity?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Case?textFilter=test&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Task?orderBy=name&order=asc&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle?textFilter=test&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Email?where%5B0%5D%5Btype%5D=contains&where%5B0%5D%5Battribute%5D=name&where%5B0%5D%5Bvalue%5D=x&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/User?textFilter=admin&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/GlobalSearch?q=Acme&maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Stream?maxSize=20
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Note
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Account
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Contact
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Lead
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/Case
+Job requestor requesting URL http://host.docker.internal:8080/api/v1/KnowledgeBaseArticle
+Job requestor finished, time taken: 00:00:03
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job activeScan started
+Unrecognised active scan policy name for job activeScan : injxss
+Job activeScan finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap_auth.json
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap_auth.html
+Job report finished, time taken: 00:00:00
+Automation plan failures:
+	Unrecognised active scan policy name for job activeScan : injxss

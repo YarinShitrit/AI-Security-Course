@@ -1,0 +1,125 @@
+rules:
+  # 1. Client-side DOM HTML sinks fed by a non-literal value (potential XSS)
+  - id: espo-js-html-sink-nonliteral
+    languages: [js, ts]
+    severity: WARNING
+    message: >-
+      DOM HTML sink assigned/called with a non-literal value. Triage whether the
+      value is attacker-influenced and whether it is sanitized/escaped first.
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation (XSS)"
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: $EL.insertAdjacentHTML($POS, $X)
+          - pattern: $J.html($X)
+          - pattern: $EL.innerHTML += $X
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'
+
+  # 2. Client-side Handlebars.SafeString built from a non-literal (unescaped output)
+  - id: espo-js-safestring-nonliteral
+    languages: [js, ts]
+    severity: WARNING
+    message: >-
+      Handlebars.SafeString constructed from a non-literal; output is not
+      HTML-escaped. Triage whether caller data can be attacker-controlled.
+    metadata:
+      cwe: "CWE-79"
+    patterns:
+      - pattern-either:
+          - pattern: new Handlebars.SafeString($X)
+          - pattern: return new Handlebars.SafeString($X)
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'
+
+  # 3. Client-side location assignment from a non-literal (open-redirect / javascript: XSS)
+  - id: espo-js-location-assign-nonliteral
+    languages: [js, ts]
+    severity: WARNING
+    message: >-
+      window.location / href assigned a non-literal. Triage whether a
+      javascript: scheme or untrusted URL can reach it.
+    metadata:
+      cwe: "CWE-79"
+    patterns:
+      - pattern-either:
+          - pattern: document.location.href = $X
+          - pattern: window.location.href = $X
+          - pattern: window.location = $X
+          - pattern: $EL.location.href = $X
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'
+
+  # 4. PHP process execution with a non-literal command (OS command injection)
+  - id: espo-php-shell-exec-nonliteral
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Process/shell execution with a non-literal argument. Triage whether the
+      value is request-derived and whether it is escaped (escapeshellarg).
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+    patterns:
+      - pattern-either:
+          - pattern: new Process($X)
+          - pattern: new \Symfony\Component\Process\Process($X)
+          - pattern: proc_open($X, ...)
+          - pattern: shell_exec($X)
+          - pattern: exec($X)
+          - pattern: system($X)
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'
+
+  # 5. PHP raw SQL / query execution with a non-literal argument (SQL injection)
+  - id: espo-php-raw-sql-concat
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Raw SQL / query executed with a non-literal argument. Triage whether
+      request data reaches it or whether it is an ORM-composed query object.
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+    patterns:
+      - pattern-either:
+          - pattern: $PDO->query($X)
+          - pattern: $PDO->exec($X)
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'
+
+  # 6. PHP Handlebars SafeString from a non-literal (template/XSS output)
+  - id: espo-php-handlebars-safestring-nonliteral
+    languages: [php]
+    severity: WARNING
+    message: >-
+      PHP Handlebars SafeString built from a non-literal; output is not escaped.
+      Triage whether template/record data reaching it can be attacker-controlled.
+    metadata:
+      cwe: "CWE-79"
+    patterns:
+      - pattern-either:
+          - pattern: new SafeString($X)
+          - pattern: new Handlebars\SafeString($X)
+          - pattern: new DevTheorem\Handlebars\SafeString($X)
+          - pattern: new \DevTheorem\Handlebars\SafeString($X)
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: "'...'"
+            - pattern-not: '"..."'

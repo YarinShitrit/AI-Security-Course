@@ -1,0 +1,280 @@
+Semgrep custom rules — 139 findings
+======================================================================
+[espo-js-html-sink-nonliteral] client/modules/crm/src/views/contact/fields/accounts.js:126
+    return $('<div>')
+[espo-js-html-sink-nonliteral] client/modules/crm/src/views/contact/fields/accounts.js:139
+    const $el = $('<div>').html(html);
+[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/abstract/chart.js:299
+    const $text = $('<span>').html(this.translate('No Data')).addClass('text-muted');
+[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/calendar.js:102
+    $headerSpan.html($container.get(0).innerHTML);
+[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/sales-pipeline.js:168
+    $container.html(html);
+[espo-js-html-sink-nonliteral] client/src/components/controls.ts:233
+    props.innerHTML = options.html;
+[espo-js-html-sink-nonliteral] client/src/components/controls.ts:236
+    props.innerHTML = options.iconHtml + props.innerHTML;
+[espo-js-html-sink-nonliteral] client/src/components/controls.ts:252
+    div.innerHTML = options.iconHtml;
+[espo-js-html-sink-nonliteral] client/src/helpers/misc/mailto.js:148
+    const $div = $('<div>').html(value);
+[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:351
+    $editable.html(value);
+[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:361
+    $editable.html(html);
+[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:397
+    $editable.html(value);
+[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:713
+    $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+[espo-js-html-sink-nonliteral] client/src/ui.ts:451
+    $('<div>')
+[espo-js-html-sink-nonliteral] client/src/ui/dialog.ts:425
+    $('<span />')
+[espo-js-html-sink-nonliteral] client/src/view-helper.js:496
+    const $a = $('<a>')
+[espo-js-html-sink-nonliteral] client/src/view-helper.js:564
+    const $button = $(tag)
+[espo-js-html-sink-nonliteral] client/src/views/admin/extensions/index.js:155
+    this.$el.find('.message-container').html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/admin/extensions/index.js:167
+    this.$el.find('.notify-text').html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/admin/field-manager/index.js:216
+    $('#fields-content').html(this.translate('selectEntityType', 'messages', 'Admin'));
+[espo-js-html-sink-nonliteral] client/src/views/admin/integrations/index.js:136
+    $('#integration-content').html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/admin/integrations/index.js:146
+    this.$header.show().html(this.translate(this.integration, 'titles', 'Integration'));
+[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/grid.js:259
+    this.$style = $('<style>').html(styleCss).appendTo($('body'));
+[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/index.js:336
+    $('#layout-content').html(this.translate('selectLayout', 'messages', 'Admin'));
+[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/index.js:364
+    $header.show().html(html);
+[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/rows.js:72
+    this.$style = $('<style>').html(styleCss).appendTo($('body'));
+[espo-js-html-sink-nonliteral] client/src/views/admin/link-manager/index.js:311
+    $header
+[espo-js-html-sink-nonliteral] client/src/views/admin/upgrade/index.js:91
+    this.$el.find('.message-container').html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/admin/upgrade/index.js:141
+    this.$el.find('.notify-text').html(text);
+[espo-js-html-sink-nonliteral] client/src/views/clear-cache.js:59
+    this.$el.find('.message-container span').html(this.translate('Cache has been cleared'));
+[espo-js-html-sink-nonliteral] client/src/views/dashlets/abstract/record-list.js:122
+    this.$el.find('.list-container')
+[espo-js-html-sink-nonliteral] client/src/views/dashlets/abstract/record-list.js:129
+    this.$el.find('.list-container').html(this.translate('No Access'));
+[espo-js-html-sink-nonliteral] client/src/views/detail.ts:588
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/edit.ts:199
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/email-account/fields/folders.js:194
+    div.innerHTML = html;
+[espo-js-html-sink-nonliteral] client/src/views/email/detail.js:546
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/email/fields/body.js:187
+    container.innerHTML = contents;
+[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:112
+    const $div = $('<div>').html(bodyPlain);
+[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:240
+    value = $('<div>').html(value).text();
+[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:286
+    const $div = $('<div>').html(value);
+[espo-js-html-sink-nonliteral] client/src/views/fields/array.ts:704
+    $('<div>')
+[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:533
+    $loading.html(this.translate('Ready'));
+[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:539
+    $att.find('.preview').html(previewHtml);
+[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:659
+    $uploadingMsg.html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:677
+    $uploadingMsg.html(msg);
+[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:796
+    $att.find('.preview').html(previewHtml);
+[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:798
+    $loading.html(this.translate('Ready'));
+[espo-js-html-sink-nonliteral] client/src/views/fields/link-multiple-with-columns.js:221
+    return $('<div>')
+[espo-js-html-sink-nonliteral] client/src/views/fields/link-multiple.ts:809
+    .map(item => $('<div>')
+[espo-js-html-sink-nonliteral] client/src/views/fields/url-multiple.ts:177
+    $item.find('span.text').html(
+[espo-js-html-sink-nonliteral] client/src/views/fields/user.js:204
+    $el.html(name + '&nbsp');
+[espo-js-html-sink-nonliteral] client/src/views/fields/wysiwyg.ts:661
+    this.$summernote.html(contents);
+[espo-js-html-sink-nonliteral] client/src/views/fields/wysiwyg.ts:824
+    div.innerHTML = html;
+[espo-js-html-sink-nonliteral] client/src/views/import/step1.js:553
+    const $cell = $('<td>').html(this.getHelper().sanitizeHtml(value));
+[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:137
+    div.innerHTML = html;
+[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:163
+    a.innerHTML += `<span class="check-icon fas fa-check pull-right"></span>`;
+[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:181
+    text.innerHTML += ' *';
+[espo-js-html-sink-nonliteral] client/src/views/list-related.ts:753
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/list-with-categories.ts:760
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/list.ts:730
+    root.insertAdjacentHTML('afterbegin', iconHtml);
+[espo-js-html-sink-nonliteral] client/src/views/list.ts:737
+    root.insertAdjacentHTML('beforeend', ' · ' + label);
+[espo-js-html-sink-nonliteral] client/src/views/modals/compose-email.js:251
+    this.$el.find('button[data-name="cancel"]').html(this.translate('Close'));
+[espo-js-html-sink-nonliteral] client/src/views/modals/edit.js:461
+    $(this.containerElement).find('.modal-header .modal-title-text')
+[espo-js-html-sink-nonliteral] client/src/views/modals/password-change-request.js:174
+    this.$el.find('.msg-box').html('<span class="text-success">' + msg + '</span>');
+[espo-js-html-sink-nonliteral] client/src/views/notification/badge.js:287
+    this.$number.removeClass('hidden').html(count.toString());
+[espo-js-html-sink-nonliteral] client/src/views/record/panels/relationship.js:649
+    this.$el.closest('.panel')
+[espo-js-html-sink-nonliteral] client/src/views/record/search.ts:961
+    this.filtersLabel.innerHTML = this.currentFilterLabelList
+[espo-js-html-sink-nonliteral] client/src/views/scheduled-job/list.js:55
+    this.$el.find('.cronjob .message').html(data.message);
+[espo-js-html-sink-nonliteral] client/src/views/scheduled-job/list.js:56
+    this.$el.find('.cronjob .command').html('<strong>' + data.command + '</strong>');
+[espo-js-html-sink-nonliteral] client/src/views/site/master.js:143
+    footerView.$el.html(decText);
+[espo-js-html-sink-nonliteral] client/src/views/stream/notes/assign.js:170
+    span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
+[espo-js-html-sink-nonliteral] client/src/views/stream/notes/create.js:176
+    span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
+[espo-js-html-sink-nonliteral] public/install/js/install.js:501
+    $('#msg-box').html(message);
+[espo-js-location-assign-nonliteral] client/src/app.js:968
+    setTimeout(() => window.location.href = redirectUrl, 50);
+[espo-js-location-assign-nonliteral] client/src/handlers/import.js:46
+    window.location = this.view.getBasePath() + '?entryPoint=download&id=' + data.attachmentId;
+[espo-js-location-assign-nonliteral] client/src/handlers/login/oidc.js:140
+    proxy.location.href = url;
+[espo-js-location-assign-nonliteral] client/src/views/admin/entity-manager/modals/export.js:157
+    window.location = this.getBasePath() + '?entryPoint=download&id=' + response.id;
+[espo-js-location-assign-nonliteral] client/src/views/fields/email.ts:491
+    document.location.href = helper.composeLink(attributes);
+[espo-js-location-assign-nonliteral] client/src/views/fields/text.ts:575
+    document.location.href = helper.composeLink(attributes);
+[espo-js-location-assign-nonliteral] client/src/views/global-search/global-search.js:213
+    window.location.href =item.url;
+[espo-js-location-assign-nonliteral] client/src/views/lead-capture/form.js:229
+    document.location.href = result.redirectUrl;
+[espo-js-location-assign-nonliteral] client/src/views/modals/compose-email.js:133
+    this.once('after:render', () => document.location.href = helper.composeLink(attributes));
+[espo-js-location-assign-nonliteral] client/src/views/notification/items/message.js:92
+    document.location.href = helper.composeLink(attributes);
+[espo-js-location-assign-nonliteral] client/src/views/o-auth-account/records/panels/connection.js:239
+    proxy.location.href = url;
+[espo-js-location-assign-nonliteral] client/src/views/record/list-base.ts:1052
+    window.location.href = `${this.getBasePath()}?entryPoint=download&id=${attachmentId}`;
+[espo-js-safestring-nonliteral] client/src/view-helper.js:352
+    return new Handlebars.SafeString(`<img src="img/${img}" alt="img">`);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:352
+    return new Handlebars.SafeString(`<img src="img/${img}" alt="img">`);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:380
+    return new Handlebars.SafeString(contents);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:380
+    return new Handlebars.SafeString(contents);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:528
+    return new Handlebars.SafeString($li.get(0).outerHTML);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:528
+    return new Handlebars.SafeString($li.get(0).outerHTML);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:586
+    return new Handlebars.SafeString($button.get(0).outerHTML);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:586
+    return new Handlebars.SafeString($button.get(0).outerHTML);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:602
+    return new Handlebars.SafeString(text);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:602
+    return new Handlebars.SafeString(text);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:714
+    return new Handlebars.SafeString(html);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:714
+    return new Handlebars.SafeString(html);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:826
+    return new Handlebars.SafeString(text);
+[espo-js-safestring-nonliteral] client/src/view-helper.js:826
+    return new Handlebars.SafeString(text);
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Helper/Result.php:44
+    $obj->value = new SafeString($value);
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Helper/SafeString.php:40
+    $this->internalSafeString = new SafeStringHandlebars($value);
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:348
+    return new \DevTheorem\Handlebars\SafeString("?entryPoint=attachment&id=" . $id);
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:395
+    return new \DevTheorem\Handlebars\SafeString($html);
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:480
+    return new \DevTheorem\Handlebars\SafeString("<barcodeimage data=\"$paramsString\"/>");
+[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:581
+    return new \DevTheorem\Handlebars\SafeString($html);
+[espo-php-raw-sql-concat] application/Espo/Core/Htmlizer/Htmlizer.php:734
+    $elements = $xpath->query("//*[@$attribute]");
+[espo-php-raw-sql-concat] application/Espo/Core/Repositories/CategoryTree.php:134
+    $select = $em->getQueryBuilder()
+[espo-php-raw-sql-concat] application/Espo/Core/Repositories/CategoryTree.php:134
+    $select = $em->getQueryBuilder()
+[espo-php-raw-sql-concat] application/Espo/Core/Utils/Database/Dbal/Drivers/PostgreSQLCustomDriver.php:116
+    $connection->exec('SET NAMES \'' . $params['charset'] . '\'');
+[espo-php-raw-sql-concat] application/Espo/Core/Utils/Database/DetailsProviders/PostgresqlDetailsProvider.php:72
+    $sth = $this->pdo->query($sql);
+[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/Service.php:686
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/Service.php:877
+    $unionBuilder->query($subQuery);
+[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/UpcomingService.php:136
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Calendar/Service.php:187
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/TargetList/OptOutService.php:154
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/ORM/Executor/DefaultSqlExecutor.php:83
+    $sth = $this->pdo->query($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/BaseLocker.php:73
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/BaseLocker.php:92
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:86
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:103
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:119
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:136
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:186
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:193
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:200
+    $this->pdo->exec($sql);
+[espo-php-raw-sql-concat] application/Espo/Tools/EmailNotification/Processor.php:161
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Tools/GlobalSearch/Service.php:109
+    $builder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
+    return UnionBuilder::create()
+[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
+    return UnionBuilder::create()
+[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
+    return UnionBuilder::create()
+[espo-php-raw-sql-concat] application/Espo/Tools/Stream/GlobalRecordService.php:300
+    $unionBuilder->query($query);
+[espo-php-raw-sql-concat] application/Espo/Tools/Stream/UserRecordService.php:452
+    $builder->query($query);
+[espo-php-raw-sql-concat] upgrades/5.8/scripts/AfterUpgrade.php:83
+    $pdo->query($q);
+[espo-php-raw-sql-concat] upgrades/5.8/scripts/AfterUpgrade.php:133
+    $pdo->query($sql);
+[espo-php-shell-exec-nonliteral] application/Espo/Core/ApplicationRunners/Daemon.php:98
+    $process = new Process([$phpExecutablePath, 'cron.php']);
+[espo-php-shell-exec-nonliteral] application/Espo/Core/Console/Commands/Upgrade.php:377
+    $shellResult = shell_exec($command);
+[espo-php-shell-exec-nonliteral] application/Espo/Core/Upgrades/Migration/StepRunner.php:53
+    $process = new Process([$phpExecutablePath, $command, 'migration-version-step', "--step=$step"]);
+[espo-php-shell-exec-nonliteral] application/Espo/Core/WebSocket/Pusher.php:128
+    $process = new Process($checkCommand);
+[espo-php-shell-exec-nonliteral] application/Espo/Core/WebSocket/Pusher.php:400
+    $process = new Process($command);
