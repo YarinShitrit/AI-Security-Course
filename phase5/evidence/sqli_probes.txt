@@ -1,0 +1,25 @@
+### T1  orderBy with SQL metachars  -> expect HTTP 400 (Forbidden chars '.'/':' + non-orderable)
+
+HTTP 400
+
+### T2  orderBy = subquery -> expect 400 (field must exist & be orderable)
+
+HTTP 400
+
+### T3  where.attribute = SQL function expression (SLEEP) -> expect 400 complexExpressionForbidden
+
+HTTP 400
+
+### T4  where value with quote (should be parameterized, returns 0 rows not error)
+rows 0 (if OR-injection worked total would be all accounts)
+
+### T5  textFilter boolean-mode fulltext metachars -> expect 200, parameterized
+rows 0
+### T1 orderBy reason header:
+HTTP/1.1 400 Bad Request
+X-Status-Reason: Order by non-existing field 'name; DROP--'.
+### T3 where SLEEP() reason header:
+HTTP/1.1 400 Bad Request
+X-Status-Reason: Not existing attribute 'SLEEP(2)' in where.
+### control: valid orderBy works:
+HTTP 200

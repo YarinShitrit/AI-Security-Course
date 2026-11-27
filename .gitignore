@@ -1,0 +1,4 @@
+# Upstream EspoCRM checkout (reproduce at the pinned commit — see README)
+espocrm-src/
+# Docker volumes / local state
+*.sql

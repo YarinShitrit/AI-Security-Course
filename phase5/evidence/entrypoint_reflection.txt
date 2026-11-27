@@ -1,0 +1,9 @@
+unsubscribe          id             HTTP 404  bytes=35  ok (not raw-reflected)
+unsubscribe          emailAddress   HTTP 400  bytes=30  ok (not raw-reflected)
+confirmOptIn         id             HTTP 404  bytes=67  ok (not raw-reflected)
+eventConfirmation    id             HTTP 400  bytes=31  ok (not raw-reflected)
+campaignUrl          id             HTTP 404  bytes=111  ok (not raw-reflected)
+campaignUrl          emailAddress   HTTP 400  bytes=43  ok (not raw-reflected)
+campaignUrl          hash           HTTP 400  bytes=43  ok (not raw-reflected)
+--- sample: unsubscribe id response (first 600 bytes) ---
+<h1>404 Page Not Found</h1>No item.

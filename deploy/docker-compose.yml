@@ -1,0 +1,57 @@
+# Local lab deployment of EspoCRM 10.1.4 for HW1 (Phase 5 verification).
+# Bound to 127.0.0.1 only. Credentials are throwaway lab values.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: espocrm-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: lab-root-pass
+      MYSQL_DATABASE: espocrm
+      MYSQL_USER: espocrm
+      MYSQL_PASSWORD: lab-db-pass
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-plab-root-pass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  espocrm:
+    image: espocrm/espocrm:10.1.4-apache
+    container_name: espocrm
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: mysql
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: lab-db-pass
+      ESPOCRM_ADMIN_USERNAME: admin
+      ESPOCRM_ADMIN_PASSWORD: admin-lab-pass
+      ESPOCRM_SITE_URL: "http://localhost:8080"
+    volumes:
+      - espo_data:/var/www/html/data
+      - espo_custom:/var/www/html/custom
+      - espo_client_custom:/var/www/html/client/custom
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+
+  espocrm-daemon:
+    image: espocrm/espocrm:10.1.4-apache
+    container_name: espocrm-daemon
+    volumes:
+      - espo_data:/var/www/html/data
+      - espo_custom:/var/www/html/custom
+      - espo_client_custom:/var/www/html/client/custom
+    restart: always
+    entrypoint: docker-daemon.sh
+    depends_on:
+      - espocrm
+
+volumes:
+  mysql:
+  espo_data:
+  espo_custom:
+  espo_client_custom:
