@@ -84,3 +84,24 @@ These rules were written after Phase 1 and Phase 2, so they are aimed at known s
 - **Net effect:** no new candidates beyond C2. The client consistently escapes with `.text()`/`textContent`/`escapeString` where data is involved, so the remaining risk is concentrated in the HTML-to-plain and editor paths.
 
 Not checked: callers that pass `this.header` to `ui/dialog.ts:425` and `list.ts:737` (`label`); these were judged from the surrounding lines only.
+
+---
+
+## 5.3 SAST findings table (report-template columns)
+
+Grouped by rule (one row per finding group). "Initial assessment" is pre-verification.
+
+| ID | Vulnerability type | File and line | Rule | Tool explanation | Initial assessment |
+|---|---|---|---|---|---|
+| S-R1 | OS command injection | `Gruntfile.js:425,434,443`; `js/diff.js` (×24); `js/scripts/prepare-lib-original.js:79` | `detect-child-process` (CWE-78) | Any `child_process.exec/execSync` call with a non-literal argument | Likely false positive — build/CLI tooling, not HTTP-reachable |
+| S-R2 | Tainted file/URL | `extension.php:50,56,71`; `upgrade.php:56,62,79` | `tainted-filename` (CWE-918) | `$_SERVER['argv']` flows into file operations | Likely false positive — admin CLI installer scripts |
+| S-R3 | (out of scope) | `.github/workflows/*` (×13); `.npmrc:1` | `github-actions-mutable-action-tag`, `npm-missing-minimum-release-age` | CI/supply-chain hygiene | Out of scope (not injection/XSS) |
+| S-C1 | XSS (DOM) | 73 client sinks (various) | `espo-js-html-sink-nonliteral` (CWE-79) | `.html()`/`innerHTML`/`insertAdjacentHTML` with a non-literal | Mostly false positives — data escaped via `.text()`/`escapeString`/`translate` |
+| S-C2 | XSS (DOM) | `wysiwyg.ts:824`; `email/record/compose.js:112,286`; `helpers/misc/mailto.js:148`; `email/fields/body.js:187,271` | `espo-js-html-sink-nonliteral` (HTML-to-plain subset) | Parses an HTML string into a live detached element | Needs investigation (same class as L1) |
+| S-C4 | XSS | `view-helper.js:352,380,528,586,602,714,826` | `espo-js-safestring-nonliteral` (CWE-79) | Unescaped `Handlebars.SafeString` from a non-literal | Needs investigation (same as L4) |
+| S-C5 | XSS / redirect | `app.js:968`; `global-search.js:213`; `lead-capture/form.js:229` | `espo-js-location-assign-nonliteral` | `location.href` from a non-literal (server value) | `form.js:229` needs investigation; rest likely FP |
+| S-C6 | SQL injection | ORM internals (`DefaultSqlExecutor`, `Locker`, `SchemaManager`, `PostgreSQLCustomDriver.php:116`, `Htmlizer.php:734`) | `espo-php-raw-sql-concat` (CWE-89) | `->query()/->exec()` with a non-literal | Likely false positive — ORM-composed queries / fixed DDL; rule cannot see the ORM grammar |
+| S-C7 | OS command injection | `Daemon.php:98`; `StepRunner.php:53`; `Upgrade.php:377`; `Pusher.php:400` | `espo-php-shell-exec-nonliteral` (CWE-78) | Process/exec with a non-literal | Likely false positive — arg arrays / CLI / `escapeshellarg` + char whitelist |
+| S-C8 | XSS (template) | `Htmlizer.php:348,395,480,581`; `Helper/Result.php:44` | `espo-php-handlebars-safestring-nonliteral` (CWE-79) | Unescaped PHP `SafeString` | Needs investigation (same as L6); `:480` likely safe (URL-encoded) |
+
+**Distinction (required by §10).** These are **tool-generated** pattern matches (47 registry + 139 custom). None is confirmed; verified verdicts are in Section 7. Registry rules found nothing in the application code — a coverage limit of the small community PHP ruleset, not evidence of safety.

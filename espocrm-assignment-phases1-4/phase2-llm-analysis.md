@@ -65,3 +65,37 @@ Both prompts follow the section 4.2 structure (role, context, scope with explici
 2. Check the server side for #1: does anything sanitize HTML on write (`Core/FieldSanitize`, Email save path)?
 3. Search metadata for `{value}` in `whereClause` blocks (#9) and read `FullTextSearch\DataComposer` (#12).
 4. Use these results to compare against SAST (Phase 3) and DAST (Phase 4).
+
+---
+
+## 4.1 LLM configuration (report-template table)
+
+| Item | Description |
+|---|---|
+| LLM provider | Anthropic |
+| Model | Claude Sonnet 5.5 |
+| Version / release | `claude-sonnet-5-5` |
+| Date of analysis | 2026-11-26 |
+| Relevant settings | Defaults (no temperature/effort override exposed by the sub-agent tool); run as fresh Claude Code sub-agents with Read/Grep/Glob only, no code execution, no network. Experiment A = limited context (26 files + name/version); Experiment B = same files + full Phase 1 architecture and source→sink flows. |
+
+## 4.5 LLM findings table (report-template columns)
+
+Consolidated from Experiment A (15 findings) and B (16). "File and line" are as cited by the model and verified against the locked checkout. Initial assessment is the model's own stage-2 label (not a confirmation).
+
+| ID | Vulnerability type | File and line | Source | Sink | LLM explanation (summary) | Initial assessment |
+|---|---|---|---|---|---|---|
+| L1 | DOM XSS | `client/src/views/fields/wysiwyg.ts:822-824` | WYSIWYG field value (`model.get`), server-stored HTML | `div.innerHTML` on a detached node | Toggling "Is HTML" off runs `htmlToPlain`, assigning raw HTML to innerHTML; a detached `<img>` still loads, so `onerror` could fire | Suspicious (top candidate, both runs) |
+| L2 | Stored/DOM XSS | `wysiwyg.ts:324-357,661` | Email/KB/WYSIWYG HTML body via API | `sanitizeHtml`→summernote / detail render | Server stores raw HTML; client render depends entirely on DOMPurify; "moderate" mode allows `#comment`,`x-if`,`iterate` | Suspicious |
+| L3 | CSS/HTML injection | `client/src/view-helper.js:162-183` | inline `style` in markdown/HTML | rendered style attribute | Style filter matches only exact `position:fixed`; `!important`/comments bypass → UI redress (not script) | Suspicious (low impact) |
+| L4 | DOM XSS | `view-helper.js:351-381` (`img`,`var`) | Handlebars helper arguments | `new Handlebars.SafeString(...)` | Helpers emit unescaped `SafeString`; unsafe only if a template passes user data | Suspicious (low) |
+| L5 | Stored XSS | `view-helper.js:800-826`, `post.js:66-109`, `post.tpl:24` | Note `post` + `data.mentions` | `{{{post}}}` triple-stash | `marked`+DOMPurify escape HTML and strip `javascript:`; residual regex/mXSS concerns only | Likely false positive (script) |
+| L6 | Injection/XSS (template) | `Core/Htmlizer/Htmlizer.php:348,395,581` | template text + record data | `SafeString` helper HTML / `{{{ }}}` | `file`/`imageTag`/`checkboxTag` emit unescaped HTML into PDF/email; needs attacker-controlled args | Suspicious (low) |
+| L7 | Template injection | `Htmlizer.php:113,706-819` | Template/EmailTemplate body | `Handlebars::compile` | Author-level Handlebars power; risk depends on who may edit templates and on the engine | Suspicious (low) |
+| L8 | SQL injection | `ORM/QueryComposer/BaseQueryComposer.php:1148` | `where[].attribute` query param | ORM SQL expression composer | Attribute parsed as an expression language; open question whether the list path forbids complex expressions | Likely false positive (B) |
+| L9 | SQL injection | `Core/Select/Order/Applier.php:71-112` | `orderBy`/`order` | ORDER BY clause | `.` and `:` rejected; field must exist and be orderable | Likely false positive |
+| L10 | SQL injection | `Core/Select/Text/Applier.php:179-199` | `textFilter`/`q` | LIKE / `MATCH AGAINST` | Only `*`→`%` rewrite seen; full-text sink file not provided | Needs investigation (sink unseen) |
+| L11 | Stored XSS / injection | `Tools/LeadCapture/CaptureService.php:664-708` | **Unauthenticated** JSON body | Lead record, later rendered to staff | Only public write path; field whitelist + validation; rendering not examined | Suspicious (best attacker route) |
+| L12 | Reflected/DOM XSS | `EntryPoints/*` (Unsubscribe, EventConfirmation, CampaignUrl, ConfirmOptIn) | query params / stored config | `ActionRenderer`-served page | Unauthenticated pages emitting server strings; client views not provided | Suspicious (missing views) |
+| L13 | OS command injection | — | — | — | No HTTP-reachable shell sink in the provided files; `Pusher.php`/`Import.php` not provided | No finding |
+
+**Distinction (required by §10).** Every row above is a **tool-generated candidate**. None is a confirmed vulnerability; the independent, human-verified verdicts are in Section 7.

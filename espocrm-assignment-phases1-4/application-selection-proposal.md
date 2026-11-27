@@ -42,3 +42,16 @@ OS command injection appears to have a minimal surface (only fixed-argument `Pro
 
 ## 7. Local execution confirmation
 Confirmed. EspoCRM 10.1.4 is installed locally in Docker, the admin login works, and the instance is seeded with test data (accounts, contacts, leads, opportunities, cases, tasks, notes). All testing is done on this local instance only. Any real vulnerability will be reported to the EspoCRM maintainers before anything is published.
+
+## 2.2 Technology stack (report-template table)
+
+| Component | Technology / Version |
+|---|---|
+| Programming language | PHP 8.4 (requires 8.3–8.5); client TypeScript/JavaScript |
+| Framework | Custom `Espo\Core` framework on Slim 4; Symfony Routing/Process/Mailer/HttpFoundation |
+| Database | MySQL 8.0 (MariaDB / PostgreSQL also supported); custom ORM (`Espo\ORM`) over PDO |
+| Web server | Apache 2.4 (Docker image) |
+| Frontend framework | Backbone + jQuery SPA with Handlebars templates; marked (Markdown), DOMPurify, Summernote (WYSIWYG) |
+| Other relevant components | `devtheorem/php-handlebars` (email/PDF templates), dompdf (HTML→PDF), Ratchet/ZMQ WebSocket, laminas-ldap, phpspreadsheet/openspout (import/export), Formula scripting engine |
+
+**Version lock:** EspoCRM release **10.1.4**, Git commit `87b51c760301e9d4325236fb4742866ffb1baf56` (tag `10.1.4`), used unchanged across every phase and every tool comparison.

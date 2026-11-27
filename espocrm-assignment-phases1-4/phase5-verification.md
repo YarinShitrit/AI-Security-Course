@@ -119,16 +119,18 @@ All code citations were re-checked against the locked checkout (`espocrm-src/`, 
 
 ## §7.4 Consolidated verification table
 
-| ID | Finding | Type | Reported by | Final classification |
-|---|---|---|---|---|
-| F1 | `where[].attribute` expression → SQL | SQLi | LLM | **False positive** (metadata whitelist, live 400) |
-| F2 | `orderBy`/`order` → ORDER BY | SQLi | LLM | **False positive** (field whitelist, live 400) |
-| F3 | `textFilter` → LIKE/full-text | SQLi | LLM | **False positive** (bound params, no delay) |
-| F4 | Stream Note Markdown/mentions | Stored XSS | LLM | **False positive** (escaped + js-scheme stripped) |
-| F5 | WYSIWYG/KB/Email stored HTML | Stored XSS | LLM + SAST + DAST | **False positive** (DOMPurify+sandbox+CSP); CSS redress **Unconfirmed/low** |
-| F6 | `htmlToPlain` detached innerHTML | DOM XSS | LLM + SAST | **False positive** (text-only, detached, CSP) |
-| F7 | Unauthenticated Lead Capture store | Stored XSS | LLM | **False positive for XSS / Unconfirmed** (converges on defended sinks) |
-| F8 | Public entry-point pages | Reflected XSS | LLM | **False positive** (params are DB keys, not reflected) |
-| F9 | `Pusher.php` shell command | OS cmd inj. | SAST | **False positive** (`escapeshellarg`, server-side template) |
+Each row carries every field the §11 template asks for per finding: reported-by, type, final classification, **security impact**, and **remediation recommendation**. The per-finding source, sink, data-flow, existing controls, verification procedure and evidence are in the F1–F9 write-ups above.
+
+| ID | Finding | Type | Reported by | Final classification | Security impact (as verified) | Remediation recommendation |
+|---|---|---|---|---|---|---|
+| F1 | `where[].attribute` expression → SQL | SQLi | LLM | **False positive** (metadata whitelist, live 400) | None — attacker cannot alter SQL structure | None required; keep strict access control on all search paths |
+| F2 | `orderBy`/`order` → ORDER BY | SQLi | LLM | **False positive** (field whitelist, live 400) | None — identifier is metadata-whitelisted | None required; preserve the `.`/`:` rejection + field whitelist |
+| F3 | `textFilter` → LIKE/full-text | SQLi | LLM | **False positive** (bound params, no delay) | None — value is bound, treated as a literal | None required |
+| F4 | Stream Note Markdown/mentions | Stored XSS | LLM | **False positive** (escaped + js-scheme stripped) | None — no script executes | None required; (hardening) escape regex input in mention handling |
+| F5 | WYSIWYG/KB/Email stored HTML | Stored XSS | LLM + SAST + DAST | **False positive** (DOMPurify+sandbox+CSP); CSS redress **Unconfirmed/low** | Script: none. CSS overlay: cosmetic, confined to the sandboxed field iframe | (Hardening) `FORBID_ATTR:['style']` / strip `<style>` in the moderate profile |
+| F6 | `htmlToPlain` detached innerHTML | DOM XSS | LLM + SAST | **False positive** (text-only, detached, CSP) | None — sink extracts text only; inline handlers blocked by CSP | (Hardening) parse via `DOMParser`/inert document instead of a live detached `div` |
+| F7 | Unauthenticated Lead Capture store | Stored XSS | LLM | **False positive for XSS / Unconfirmed** (converges on defended sinks) | None demonstrated — data renders through F4/F5-defended sinks | (Defence in depth) server-side HTML sanitisation on write |
+| F8 | Public entry-point pages | Reflected XSS | LLM | **False positive** (params are DB keys, not reflected) | None — no attacker value reaches HTML output | None required |
+| F9 | `Pusher.php` shell command | OS cmd inj. | SAST | **False positive** (`escapeshellarg`, server-side template) | None — values shell-escaped; template server-controlled; WS daemon optional | None required; keep `escapeshellarg` on every interpolated value |
 
 **Net result:** 0 confirmed exploitable injection/XSS vulnerabilities in the components investigated. Eight well-reasoned false positives, two low/unconfirmed residuals (CSS passthrough in sandboxed iframe; Lead Capture reachability). Per the rubric, the value of this phase is the verified source-to-sink reasoning and the live evidence for each verdict, not a vulnerability count — and the result itself is a meaningful finding: EspoCRM 10.1.4 defends this attack surface with parameterised ORM access, metadata-driven identifier whitelists, client-side DOMPurify, sandboxed iframes for rich-text, and a strict (`no unsafe-inline`) CSP acting as a backstop.

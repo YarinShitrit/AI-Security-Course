@@ -94,3 +94,21 @@ ZAP's traditional spider/AJAX spider were **not** used, because EspoCRM's HTML p
 
 ## 7. Post-test cleanup
 The active scan and manual testing created substantial test data (ZAP's own scan created roughly 230 KnowledgeBaseArticle records, ~630 Notes, ~230 Cases, and mutated several Account/Contact/Lead records via its active-scan payloads; we additionally created marker Email/Lead/KB/Note records). The database was restored from `phase4/espocrm_before_dast.sql` (taken immediately before any scan traffic) to return the instance to the Phase 1 baseline state before continuing to other work.
+
+---
+
+## 6.5 DAST findings table (report-template columns)
+
+Combines ZAP active-scan alerts relevant to injection/XSS with the manual tests performed in the running instance (Section 4 and the Phase 5 live probes).
+
+| ID | Vulnerability type | URL / endpoint | Parameter | Test input | Observed result | Initial assessment |
+|---|---|---|---|---|---|---|
+| D1 | Stored XSS | `GET /api/v1/KnowledgeBaseArticle` | `body` | `<img src=x onerror=alert(1)>` | Payload echoed unescaped in the **JSON** response (`Content-Type: application/json`), which a browser never parses as HTML | Likely false positive as reported (ZAP 40014) |
+| D2 | SQL injection | `GET /api/v1/Account` (list) | `where[].attribute`, `orderBy`, `textFilter` | `SLEEP(2)`, `name; DROP--`, `(SELECT 1)`, `x' OR '1'='1` | HTTP 400 with reason headers ("Not existing attribute in where", "Order by non-existing field"), or 200 with 0 rows and **no delay** | False positive — metadata whitelist + bound parameters |
+| D3 | Stored XSS (script) | KB article detail (isHtml) | `body` | `<img onerror>`, `<svg onload>`, `javascript:` link | No script executed; DOMPurify stripped handlers; body in `<iframe sandbox="">`; CSP blocks inline | False positive (live) |
+| D4 | CSS / UI redress | KB article detail (isHtml) | `body` | `position:fixed !important` overlay + `<style>` | Overlay rendered but **confined to the sandboxed iframe box** | Unconfirmed / low |
+| D5 | Stored XSS | Stream Note | `post` | `<img onerror>`, `[l](javascript:alert(1))`, `<script>` | Rendered fully escaped; `javascript:` link stripped; markdown preserved | False positive (live) |
+| D6 | Reflected XSS | `?entryPoint=unsubscribe/confirmOptIn/eventConfirmation/campaignUrl/campaignTrackOpened` | `id`,`hash`,`emailAddress`,`uid`,`action`,`queueItemId` | `xpoc"><img src=x onerror=alert(1)>` | HTTP 400/404, minimal body, **payload not reflected**; params are DB-lookup keys | False positive |
+| D7 | CORS (adjacent, out of scope) | `POST /api/v1/LeadCapture/:apiKey` | — | ZAP passive | `Access-Control-Allow-Origin: *` | By design for a public web-to-lead endpoint; out of scope |
+
+**Distinction (required by §10).** D1 is a **tool-generated** alert; D2–D6 are **independent, manual verifications in the running application**. ZAP's spiders were not used (SPA/JSON-API app); coverage is the hand-seeded ~69 requests plus active-scan parameter mutation.
