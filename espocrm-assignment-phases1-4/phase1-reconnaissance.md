@@ -163,7 +163,7 @@ Authentication/ACL logic (`Core/Api/Auth.php`, `Core/Acl`) is not part of the as
 - **SQL:** the ORM appears to be parameterized and metadata-driven (to be confirmed in Phase 2), so classic string concatenation looks unlikely. The interesting surface is where identifiers or expressions come from the client: `where[].attribute` expressions (F1), `orderBy` (F2), `select`, and `textFilter` full-text syntax (F3). The Select layer already includes a checker/forbid-complex-expressions mechanism, so we should test each endpoint for whether the strict mode is applied.
 - **OS command:** minimal. A grep for `Process`/`shell_exec`/`exec` found no obvious HTTP-reachable use (F9); data flow into `Pusher.php` is not yet traced.
 - **Template/expression injection:** Handlebars email/PDF templates (F6) and the admin Formula language (`Controllers/Formula.php`, admin-gated by constructor check) are interpreters. They matter if a non-admin can influence template text.
-- **LDAP:** `laminas/laminas-ldap` is a dependency (LDAP login) and may take the username into a filter. Not yet analyzed.
+- **LDAP:** `laminas/laminas-ldap` is a dependency (LDAP login) and the username is interpolated into a search filter in `LdapLogin::findLdapUserDnByUsername`. Checked: `LdapLogin::escapeUsernameFilter` (`application/Espo/Core/Authentication/Ldap/LdapLogin.php:437`) escapes the RFC 4515 metacharacters (`\`, `*`, `(`, `)` and NUL to their `\xx` forms) before interpolation, so a filter-injection payload cannot break out; the only other filter input, `userLoginFilter`, is admin configuration, not external input. Well-reasoned false positive — not pursued as a finding.
 - **NoSQL / XPath:** not applicable. `Htmlizer.php:734` uses a constant XPath on a server-built DOM.
 
 **XSS**
