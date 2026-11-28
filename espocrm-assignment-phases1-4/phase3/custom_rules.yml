@@ -31,9 +31,9 @@ rules:
     metadata:
       cwe: "CWE-79"
     patterns:
-      - pattern-either:
-          - pattern: new Handlebars.SafeString($X)
-          - pattern: return new Handlebars.SafeString($X)
+      # one pattern only: a return-wrapped form matches the same `new ...`
+      # expression, so a separate `return new ...` pattern would double-count.
+      - pattern: new Handlebars.SafeString($X)
       - metavariable-pattern:
           metavariable: $X
           patterns:
@@ -54,7 +54,8 @@ rules:
           - pattern: document.location.href = $X
           - pattern: window.location.href = $X
           - pattern: window.location = $X
-          - pattern: $EL.location.href = $X
+          # window/document navigation only; a generic `$EL.location.href`
+          # over-reaches to popup/proxy window handles (OAuth), out of scope.
       - metavariable-pattern:
           metavariable: $X
           patterns:
@@ -94,9 +95,14 @@ rules:
     metadata:
       cwe: "CWE-89: SQL Injection"
     patterns:
+      # query/exec and executeQuery with a dynamic SQL argument. Binding params
+      # (executeQuery($sql, $params)) does not neutralize a concatenated SQL
+      # string, so the 2-arg form is included when its first arg is non-literal.
+      # A constant-heredoc $sql is constant-propagated away by the literal check.
       - pattern-either:
           - pattern: $PDO->query($X)
           - pattern: $PDO->exec($X)
+          - pattern: $PDO->executeQuery($X, ...)
       - metavariable-pattern:
           metavariable: $X
           patterns:
@@ -107,6 +113,11 @@ rules:
   - id: espo-php-handlebars-safestring-nonliteral
     languages: [php]
     severity: WARNING
+    # exclude the SafeString helper's own class file: it wraps its internal
+    # handlebars SafeString instance (type machinery), not a template data sink.
+    paths:
+      exclude:
+        - "**/Htmlizer/Helper/SafeString.php"
     message: >-
       PHP Handlebars SafeString built from a non-literal; output is not escaped.
       Triage whether template/record data reaching it can be attacker-controlled.

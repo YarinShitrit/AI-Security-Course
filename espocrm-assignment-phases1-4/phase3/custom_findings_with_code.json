@@ -1,836 +1,794 @@
 [
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/modules/crm/src/views/contact/fields/accounts.js",
-  "line": 126,
-  "code": "return $('<div>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/modules/crm/src/views/contact/fields/accounts.js",
-  "line": 139,
-  "code": "const $el = $('<div>').html(html);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/modules/crm/src/views/dashlets/abstract/chart.js",
-  "line": 299,
-  "code": "const $text = $('<span>').html(this.translate('No Data')).addClass('text-muted');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/modules/crm/src/views/dashlets/calendar.js",
-  "line": 102,
-  "code": "$headerSpan.html($container.get(0).innerHTML);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/modules/crm/src/views/dashlets/sales-pipeline.js",
-  "line": 168,
-  "code": "$container.html(html);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/components/controls.ts",
-  "line": 233,
-  "code": "props.innerHTML = options.html;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/components/controls.ts",
-  "line": 236,
-  "code": "props.innerHTML = options.iconHtml + props.innerHTML;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/components/controls.ts",
-  "line": 252,
-  "code": "div.innerHTML = options.iconHtml;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/helpers/misc/mailto.js",
-  "line": 148,
-  "code": "const $div = $('<div>').html(value);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/helpers/misc/summernote-custom.js",
-  "line": 351,
-  "code": "$editable.html(value);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/helpers/misc/summernote-custom.js",
-  "line": 361,
-  "code": "$editable.html(html);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/helpers/misc/summernote-custom.js",
-  "line": 397,
-  "code": "$editable.html(value);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/helpers/misc/summernote-custom.js",
-  "line": 713,
-  "code": "$dimensionDisplay.html(dim.c + ' x ' + dim.r);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/ui.ts",
-  "line": 451,
-  "code": "$('<div>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/ui/dialog.ts",
-  "line": 425,
-  "code": "$('<span />')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 496,
-  "code": "const $a = $('<a>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 564,
-  "code": "const $button = $(tag)"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/extensions/index.js",
-  "line": 155,
-  "code": "this.$el.find('.message-container').html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/extensions/index.js",
-  "line": 167,
-  "code": "this.$el.find('.notify-text').html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/field-manager/index.js",
-  "line": 216,
-  "code": "$('#fields-content').html(this.translate('selectEntityType', 'messages', 'Admin'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/integrations/index.js",
-  "line": 136,
-  "code": "$('#integration-content').html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/integrations/index.js",
-  "line": 146,
-  "code": "this.$header.show().html(this.translate(this.integration, 'titles', 'Integration'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/layouts/grid.js",
-  "line": 259,
-  "code": "this.$style = $('<style>').html(styleCss).appendTo($('body'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/layouts/index.js",
-  "line": 336,
-  "code": "$('#layout-content').html(this.translate('selectLayout', 'messages', 'Admin'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/layouts/index.js",
-  "line": 364,
-  "code": "$header.show().html(html);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/layouts/rows.js",
-  "line": 72,
-  "code": "this.$style = $('<style>').html(styleCss).appendTo($('body'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/link-manager/index.js",
-  "line": 311,
-  "code": "$header"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/upgrade/index.js",
-  "line": 91,
-  "code": "this.$el.find('.message-container').html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/admin/upgrade/index.js",
-  "line": 141,
-  "code": "this.$el.find('.notify-text').html(text);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/clear-cache.js",
-  "line": 59,
-  "code": "this.$el.find('.message-container span').html(this.translate('Cache has been cleared'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/dashlets/abstract/record-list.js",
-  "line": 122,
-  "code": "this.$el.find('.list-container')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/dashlets/abstract/record-list.js",
-  "line": 129,
-  "code": "this.$el.find('.list-container').html(this.translate('No Access'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/detail.ts",
-  "line": 588,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/edit.ts",
-  "line": 199,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email-account/fields/folders.js",
-  "line": 194,
-  "code": "div.innerHTML = html;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email/detail.js",
-  "line": 546,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email/fields/body.js",
-  "line": 187,
-  "code": "container.innerHTML = contents;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email/record/compose.js",
-  "line": 112,
-  "code": "const $div = $('<div>').html(bodyPlain);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email/record/compose.js",
-  "line": 240,
-  "code": "value = $('<div>').html(value).text();"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/email/record/compose.js",
-  "line": 286,
-  "code": "const $div = $('<div>').html(value);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/array.ts",
-  "line": 704,
-  "code": "$('<div>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/attachment-multiple.ts",
-  "line": 533,
-  "code": "$loading.html(this.translate('Ready'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/attachment-multiple.ts",
-  "line": 539,
-  "code": "$att.find('.preview').html(previewHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/attachment-multiple.ts",
-  "line": 659,
-  "code": "$uploadingMsg.html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/file.ts",
-  "line": 677,
-  "code": "$uploadingMsg.html(msg);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/file.ts",
-  "line": 796,
-  "code": "$att.find('.preview').html(previewHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/file.ts",
-  "line": 798,
-  "code": "$loading.html(this.translate('Ready'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/link-multiple-with-columns.js",
-  "line": 221,
-  "code": "return $('<div>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/link-multiple.ts",
-  "line": 809,
-  "code": ".map(item => $('<div>')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/url-multiple.ts",
-  "line": 177,
-  "code": "$item.find('span.text').html("
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/user.js",
-  "line": 204,
-  "code": "$el.html(name + '&nbsp');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/wysiwyg.ts",
-  "line": 661,
-  "code": "this.$summernote.html(contents);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/fields/wysiwyg.ts",
-  "line": 824,
-  "code": "div.innerHTML = html;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/import/step1.js",
-  "line": 553,
-  "code": "const $cell = $('<td>').html(this.getHelper().sanitizeHtml(value));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/lead-capture/fields/field-list.js",
-  "line": 137,
-  "code": "div.innerHTML = html;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/lead-capture/fields/field-list.js",
-  "line": 163,
-  "code": "a.innerHTML += `<span class=\"check-icon fas fa-check pull-right\"></span>`;"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/lead-capture/fields/field-list.js",
-  "line": 181,
-  "code": "text.innerHTML += ' *';"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/list-related.ts",
-  "line": 753,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/list-with-categories.ts",
-  "line": 760,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/list.ts",
-  "line": 730,
-  "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/list.ts",
-  "line": 737,
-  "code": "root.insertAdjacentHTML('beforeend', ' \u00b7 ' + label);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/modals/compose-email.js",
-  "line": 251,
-  "code": "this.$el.find('button[data-name=\"cancel\"]').html(this.translate('Close'));"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/modals/edit.js",
-  "line": 461,
-  "code": "$(this.containerElement).find('.modal-header .modal-title-text')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/modals/password-change-request.js",
-  "line": 174,
-  "code": "this.$el.find('.msg-box').html('<span class=\"text-success\">' + msg + '</span>');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/notification/badge.js",
-  "line": 287,
-  "code": "this.$number.removeClass('hidden').html(count.toString());"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/record/panels/relationship.js",
-  "line": 649,
-  "code": "this.$el.closest('.panel')"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/record/search.ts",
-  "line": 961,
-  "code": "this.filtersLabel.innerHTML = this.currentFilterLabelList"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/scheduled-job/list.js",
-  "line": 55,
-  "code": "this.$el.find('.cronjob .message').html(data.message);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/scheduled-job/list.js",
-  "line": 56,
-  "code": "this.$el.find('.cronjob .command').html('<strong>' + data.command + '</strong>');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/site/master.js",
-  "line": 143,
-  "code": "footerView.$el.html(decText);"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/stream/notes/assign.js",
-  "line": 170,
-  "code": "span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "client/src/views/stream/notes/create.js",
-  "line": 176,
-  "code": "span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');"
- },
- {
-  "rule": "espo-js-html-sink-nonliteral",
-  "path": "public/install/js/install.js",
-  "line": 501,
-  "code": "$('#msg-box').html(message);"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/app.js",
-  "line": 968,
-  "code": "setTimeout(() => window.location.href = redirectUrl, 50);"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/handlers/import.js",
-  "line": 46,
-  "code": "window.location = this.view.getBasePath() + '?entryPoint=download&id=' + data.attachmentId;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/handlers/login/oidc.js",
-  "line": 140,
-  "code": "proxy.location.href = url;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/admin/entity-manager/modals/export.js",
-  "line": 157,
-  "code": "window.location = this.getBasePath() + '?entryPoint=download&id=' + response.id;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/fields/email.ts",
-  "line": 491,
-  "code": "document.location.href = helper.composeLink(attributes);"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/fields/text.ts",
-  "line": 575,
-  "code": "document.location.href = helper.composeLink(attributes);"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/global-search/global-search.js",
-  "line": 213,
-  "code": "window.location.href =item.url;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/lead-capture/form.js",
-  "line": 229,
-  "code": "document.location.href = result.redirectUrl;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/modals/compose-email.js",
-  "line": 133,
-  "code": "this.once('after:render', () => document.location.href = helper.composeLink(attributes));"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/notification/items/message.js",
-  "line": 92,
-  "code": "document.location.href = helper.composeLink(attributes);"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/o-auth-account/records/panels/connection.js",
-  "line": 239,
-  "code": "proxy.location.href = url;"
- },
- {
-  "rule": "espo-js-location-assign-nonliteral",
-  "path": "client/src/views/record/list-base.ts",
-  "line": 1052,
-  "code": "window.location.href = `${this.getBasePath()}?entryPoint=download&id=${attachmentId}`;"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 352,
-  "code": "return new Handlebars.SafeString(`<img src=\"img/${img}\" alt=\"img\">`);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 352,
-  "code": "return new Handlebars.SafeString(`<img src=\"img/${img}\" alt=\"img\">`);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 380,
-  "code": "return new Handlebars.SafeString(contents);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 380,
-  "code": "return new Handlebars.SafeString(contents);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 528,
-  "code": "return new Handlebars.SafeString($li.get(0).outerHTML);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 528,
-  "code": "return new Handlebars.SafeString($li.get(0).outerHTML);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 586,
-  "code": "return new Handlebars.SafeString($button.get(0).outerHTML);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 586,
-  "code": "return new Handlebars.SafeString($button.get(0).outerHTML);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 602,
-  "code": "return new Handlebars.SafeString(text);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 602,
-  "code": "return new Handlebars.SafeString(text);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 714,
-  "code": "return new Handlebars.SafeString(html);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 714,
-  "code": "return new Handlebars.SafeString(html);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 826,
-  "code": "return new Handlebars.SafeString(text);"
- },
- {
-  "rule": "espo-js-safestring-nonliteral",
-  "path": "client/src/view-helper.js",
-  "line": 826,
-  "code": "return new Handlebars.SafeString(text);"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Helper/Result.php",
-  "line": 44,
-  "code": "$obj->value = new SafeString($value);"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Helper/SafeString.php",
-  "line": 40,
-  "code": "$this->internalSafeString = new SafeStringHandlebars($value);"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
-  "line": 348,
-  "code": "return new \\DevTheorem\\Handlebars\\SafeString(\"?entryPoint=attachment&id=\" . $id);"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
-  "line": 395,
-  "code": "return new \\DevTheorem\\Handlebars\\SafeString($html);"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
-  "line": 480,
-  "code": "return new \\DevTheorem\\Handlebars\\SafeString(\"<barcodeimage data=\\\"$paramsString\\\"/>\");"
- },
- {
-  "rule": "espo-php-handlebars-safestring-nonliteral",
-  "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
-  "line": 581,
-  "code": "return new \\DevTheorem\\Handlebars\\SafeString($html);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
-  "line": 734,
-  "code": "$elements = $xpath->query(\"//*[@$attribute]\");"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Core/Repositories/CategoryTree.php",
-  "line": 134,
-  "code": "$select = $em->getQueryBuilder()"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Core/Repositories/CategoryTree.php",
-  "line": 134,
-  "code": "$select = $em->getQueryBuilder()"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Core/Utils/Database/Dbal/Drivers/PostgreSQLCustomDriver.php",
-  "line": 116,
-  "code": "$connection->exec('SET NAMES \\'' . $params['charset'] . '\\'');"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Core/Utils/Database/DetailsProviders/PostgresqlDetailsProvider.php",
-  "line": 72,
-  "code": "$sth = $this->pdo->query($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Modules/Crm/Tools/Activities/Service.php",
-  "line": 686,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Modules/Crm/Tools/Activities/Service.php",
-  "line": 877,
-  "code": "$unionBuilder->query($subQuery);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Modules/Crm/Tools/Activities/UpcomingService.php",
-  "line": 136,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Modules/Crm/Tools/Calendar/Service.php",
-  "line": 187,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Modules/Crm/Tools/TargetList/OptOutService.php",
-  "line": 154,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Executor/DefaultSqlExecutor.php",
-  "line": 83,
-  "code": "$sth = $this->pdo->query($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/BaseLocker.php",
-  "line": 73,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/BaseLocker.php",
-  "line": 92,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/MysqlLocker.php",
-  "line": 86,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/MysqlLocker.php",
-  "line": 103,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/MysqlLocker.php",
-  "line": 119,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/Locker/MysqlLocker.php",
-  "line": 136,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/TransactionManager.php",
-  "line": 186,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/TransactionManager.php",
-  "line": 193,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/ORM/TransactionManager.php",
-  "line": 200,
-  "code": "$this->pdo->exec($sql);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/EmailNotification/Processor.php",
-  "line": 161,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/GlobalSearch/Service.php",
-  "line": 109,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/Notification/RecordService.php",
-  "line": 545,
-  "code": "return UnionBuilder::create()"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/Notification/RecordService.php",
-  "line": 545,
-  "code": "return UnionBuilder::create()"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/Notification/RecordService.php",
-  "line": 545,
-  "code": "return UnionBuilder::create()"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/Stream/GlobalRecordService.php",
-  "line": 300,
-  "code": "$unionBuilder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "application/Espo/Tools/Stream/UserRecordService.php",
-  "line": 452,
-  "code": "$builder->query($query);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "upgrades/5.8/scripts/AfterUpgrade.php",
-  "line": 83,
-  "code": "$pdo->query($q);"
- },
- {
-  "rule": "espo-php-raw-sql-concat",
-  "path": "upgrades/5.8/scripts/AfterUpgrade.php",
-  "line": 133,
-  "code": "$pdo->query($sql);"
- },
- {
-  "rule": "espo-php-shell-exec-nonliteral",
-  "path": "application/Espo/Core/ApplicationRunners/Daemon.php",
-  "line": 98,
-  "code": "$process = new Process([$phpExecutablePath, 'cron.php']);"
- },
- {
-  "rule": "espo-php-shell-exec-nonliteral",
-  "path": "application/Espo/Core/Console/Commands/Upgrade.php",
-  "line": 377,
-  "code": "$shellResult = shell_exec($command);"
- },
- {
-  "rule": "espo-php-shell-exec-nonliteral",
-  "path": "application/Espo/Core/Upgrades/Migration/StepRunner.php",
-  "line": 53,
-  "code": "$process = new Process([$phpExecutablePath, $command, 'migration-version-step', \"--step=$step\"]);"
- },
- {
-  "rule": "espo-php-shell-exec-nonliteral",
-  "path": "application/Espo/Core/WebSocket/Pusher.php",
-  "line": 128,
-  "code": "$process = new Process($checkCommand);"
- },
- {
-  "rule": "espo-php-shell-exec-nonliteral",
-  "path": "application/Espo/Core/WebSocket/Pusher.php",
-  "line": 400,
-  "code": "$process = new Process($command);"
- }
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/modules/crm/src/views/contact/fields/accounts.js",
+    "line": 126,
+    "code": "return $('<div>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/modules/crm/src/views/contact/fields/accounts.js",
+    "line": 139,
+    "code": "const $el = $('<div>').html(html);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/modules/crm/src/views/dashlets/abstract/chart.js",
+    "line": 299,
+    "code": "const $text = $('<span>').html(this.translate('No Data')).addClass('text-muted');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/modules/crm/src/views/dashlets/calendar.js",
+    "line": 102,
+    "code": "$headerSpan.html($container.get(0).innerHTML);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/modules/crm/src/views/dashlets/sales-pipeline.js",
+    "line": 168,
+    "code": "$container.html(html);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/components/controls.ts",
+    "line": 233,
+    "code": "props.innerHTML = options.html;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/components/controls.ts",
+    "line": 236,
+    "code": "props.innerHTML = options.iconHtml + props.innerHTML;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/components/controls.ts",
+    "line": 252,
+    "code": "div.innerHTML = options.iconHtml;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/helpers/misc/mailto.js",
+    "line": 148,
+    "code": "const $div = $('<div>').html(value);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/helpers/misc/summernote-custom.js",
+    "line": 351,
+    "code": "$editable.html(value);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/helpers/misc/summernote-custom.js",
+    "line": 361,
+    "code": "$editable.html(html);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/helpers/misc/summernote-custom.js",
+    "line": 397,
+    "code": "$editable.html(value);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/helpers/misc/summernote-custom.js",
+    "line": 713,
+    "code": "$dimensionDisplay.html(dim.c + ' x ' + dim.r);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/ui.ts",
+    "line": 451,
+    "code": "$('<div>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/ui/dialog.ts",
+    "line": 425,
+    "code": "$('<span />')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 496,
+    "code": "const $a = $('<a>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 564,
+    "code": "const $button = $(tag)"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/extensions/index.js",
+    "line": 155,
+    "code": "this.$el.find('.message-container').html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/extensions/index.js",
+    "line": 167,
+    "code": "this.$el.find('.notify-text').html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/field-manager/index.js",
+    "line": 216,
+    "code": "$('#fields-content').html(this.translate('selectEntityType', 'messages', 'Admin'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/integrations/index.js",
+    "line": 136,
+    "code": "$('#integration-content').html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/integrations/index.js",
+    "line": 146,
+    "code": "this.$header.show().html(this.translate(this.integration, 'titles', 'Integration'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/layouts/grid.js",
+    "line": 259,
+    "code": "this.$style = $('<style>').html(styleCss).appendTo($('body'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/layouts/index.js",
+    "line": 336,
+    "code": "$('#layout-content').html(this.translate('selectLayout', 'messages', 'Admin'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/layouts/index.js",
+    "line": 364,
+    "code": "$header.show().html(html);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/layouts/rows.js",
+    "line": 72,
+    "code": "this.$style = $('<style>').html(styleCss).appendTo($('body'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/link-manager/index.js",
+    "line": 311,
+    "code": "$header"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/upgrade/index.js",
+    "line": 91,
+    "code": "this.$el.find('.message-container').html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/admin/upgrade/index.js",
+    "line": 141,
+    "code": "this.$el.find('.notify-text').html(text);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/clear-cache.js",
+    "line": 59,
+    "code": "this.$el.find('.message-container span').html(this.translate('Cache has been cleared'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/dashlets/abstract/record-list.js",
+    "line": 122,
+    "code": "this.$el.find('.list-container')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/dashlets/abstract/record-list.js",
+    "line": 129,
+    "code": "this.$el.find('.list-container').html(this.translate('No Access'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/detail.ts",
+    "line": 588,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/edit.ts",
+    "line": 199,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email-account/fields/folders.js",
+    "line": 194,
+    "code": "div.innerHTML = html;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email/detail.js",
+    "line": 546,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email/fields/body.js",
+    "line": 187,
+    "code": "container.innerHTML = contents;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email/record/compose.js",
+    "line": 112,
+    "code": "const $div = $('<div>').html(bodyPlain);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email/record/compose.js",
+    "line": 240,
+    "code": "value = $('<div>').html(value).text();"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/email/record/compose.js",
+    "line": 286,
+    "code": "const $div = $('<div>').html(value);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/array.ts",
+    "line": 704,
+    "code": "$('<div>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/attachment-multiple.ts",
+    "line": 533,
+    "code": "$loading.html(this.translate('Ready'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/attachment-multiple.ts",
+    "line": 539,
+    "code": "$att.find('.preview').html(previewHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/attachment-multiple.ts",
+    "line": 659,
+    "code": "$uploadingMsg.html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/file.ts",
+    "line": 677,
+    "code": "$uploadingMsg.html(msg);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/file.ts",
+    "line": 796,
+    "code": "$att.find('.preview').html(previewHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/file.ts",
+    "line": 798,
+    "code": "$loading.html(this.translate('Ready'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/link-multiple-with-columns.js",
+    "line": 221,
+    "code": "return $('<div>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/link-multiple.ts",
+    "line": 809,
+    "code": ".map(item => $('<div>')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/url-multiple.ts",
+    "line": 177,
+    "code": "$item.find('span.text').html("
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/user.js",
+    "line": 204,
+    "code": "$el.html(name + '&nbsp');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/wysiwyg.ts",
+    "line": 661,
+    "code": "this.$summernote.html(contents);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/fields/wysiwyg.ts",
+    "line": 824,
+    "code": "div.innerHTML = html;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/import/step1.js",
+    "line": 553,
+    "code": "const $cell = $('<td>').html(this.getHelper().sanitizeHtml(value));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/lead-capture/fields/field-list.js",
+    "line": 137,
+    "code": "div.innerHTML = html;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/lead-capture/fields/field-list.js",
+    "line": 163,
+    "code": "a.innerHTML += `<span class=\"check-icon fas fa-check pull-right\"></span>`;"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/lead-capture/fields/field-list.js",
+    "line": 181,
+    "code": "text.innerHTML += ' *';"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/list-related.ts",
+    "line": 753,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/list-with-categories.ts",
+    "line": 760,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/list.ts",
+    "line": 730,
+    "code": "root.insertAdjacentHTML('afterbegin', iconHtml);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/list.ts",
+    "line": 737,
+    "code": "root.insertAdjacentHTML('beforeend', ' · ' + label);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/modals/compose-email.js",
+    "line": 251,
+    "code": "this.$el.find('button[data-name=\"cancel\"]').html(this.translate('Close'));"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/modals/edit.js",
+    "line": 461,
+    "code": "$(this.containerElement).find('.modal-header .modal-title-text')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/modals/password-change-request.js",
+    "line": 174,
+    "code": "this.$el.find('.msg-box').html('<span class=\"text-success\">' + msg + '</span>');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/notification/badge.js",
+    "line": 287,
+    "code": "this.$number.removeClass('hidden').html(count.toString());"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/record/panels/relationship.js",
+    "line": 649,
+    "code": "this.$el.closest('.panel')"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/record/search.ts",
+    "line": 961,
+    "code": "this.filtersLabel.innerHTML = this.currentFilterLabelList"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/scheduled-job/list.js",
+    "line": 55,
+    "code": "this.$el.find('.cronjob .message').html(data.message);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/scheduled-job/list.js",
+    "line": 56,
+    "code": "this.$el.find('.cronjob .command').html('<strong>' + data.command + '</strong>');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/site/master.js",
+    "line": 143,
+    "code": "footerView.$el.html(decText);"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/stream/notes/assign.js",
+    "line": 170,
+    "code": "span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "client/src/views/stream/notes/create.js",
+    "line": 176,
+    "code": "span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');"
+  },
+  {
+    "rule": "espo-js-html-sink-nonliteral",
+    "path": "public/install/js/install.js",
+    "line": 501,
+    "code": "$('#msg-box').html(message);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
+    "line": 734,
+    "code": "$elements = $xpath->query(\"//*[@$attribute]\");"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Repositories/CategoryTree.php",
+    "line": 134,
+    "code": "$select = $em->getQueryBuilder()"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Repositories/CategoryTree.php",
+    "line": 134,
+    "code": "$select = $em->getQueryBuilder()"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Utils/Database/Dbal/Drivers/PostgreSQLCustomDriver.php",
+    "line": 116,
+    "code": "$connection->exec('SET NAMES \\'' . $params['charset'] . '\\'');"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Utils/Database/Dbal/Platforms/PostgreSQLSchemaManager.php",
+    "line": 86,
+    "code": "return $this->connection->executeQuery($sql, $params);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Utils/Database/DetailsProviders/PostgresqlDetailsProvider.php",
+    "line": 72,
+    "code": "$sth = $this->pdo->query($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Utils/Database/Schema/RebuildActions/PrepareForFulltextIndex.php",
+    "line": 98,
+    "code": "$connection->executeQuery($alterSql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Core/Utils/Database/Schema/SchemaManager.php",
+    "line": 240,
+    "code": "$connection->executeQuery($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Modules/Crm/Tools/Activities/Service.php",
+    "line": 686,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Modules/Crm/Tools/Activities/Service.php",
+    "line": 877,
+    "code": "$unionBuilder->query($subQuery);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Modules/Crm/Tools/Activities/UpcomingService.php",
+    "line": 136,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Modules/Crm/Tools/Calendar/Service.php",
+    "line": 187,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Modules/Crm/Tools/TargetList/OptOutService.php",
+    "line": 154,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Executor/DefaultSqlExecutor.php",
+    "line": 83,
+    "code": "$sth = $this->pdo->query($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/BaseLocker.php",
+    "line": 73,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/BaseLocker.php",
+    "line": 92,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/MysqlLocker.php",
+    "line": 86,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/MysqlLocker.php",
+    "line": 103,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/MysqlLocker.php",
+    "line": 119,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/Locker/MysqlLocker.php",
+    "line": 136,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/TransactionManager.php",
+    "line": 186,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/TransactionManager.php",
+    "line": 193,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/ORM/TransactionManager.php",
+    "line": 200,
+    "code": "$this->pdo->exec($sql);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/EmailNotification/Processor.php",
+    "line": 161,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/GlobalSearch/Service.php",
+    "line": 109,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/Notification/RecordService.php",
+    "line": 545,
+    "code": "return UnionBuilder::create()"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/Notification/RecordService.php",
+    "line": 545,
+    "code": "return UnionBuilder::create()"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/Notification/RecordService.php",
+    "line": 545,
+    "code": "return UnionBuilder::create()"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/Stream/GlobalRecordService.php",
+    "line": 300,
+    "code": "$unionBuilder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "application/Espo/Tools/Stream/UserRecordService.php",
+    "line": 452,
+    "code": "$builder->query($query);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "upgrades/5.8/scripts/AfterUpgrade.php",
+    "line": 83,
+    "code": "$pdo->query($q);"
+  },
+  {
+    "rule": "espo-php-raw-sql-concat",
+    "path": "upgrades/5.8/scripts/AfterUpgrade.php",
+    "line": 133,
+    "code": "$pdo->query($sql);"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/app.js",
+    "line": 968,
+    "code": "setTimeout(() => window.location.href = redirectUrl, 50);"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/handlers/import.js",
+    "line": 46,
+    "code": "window.location = this.view.getBasePath() + '?entryPoint=download&id=' + data.attachmentId;"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/admin/entity-manager/modals/export.js",
+    "line": 157,
+    "code": "window.location = this.getBasePath() + '?entryPoint=download&id=' + response.id;"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/fields/email.ts",
+    "line": 491,
+    "code": "document.location.href = helper.composeLink(attributes);"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/fields/text.ts",
+    "line": 575,
+    "code": "document.location.href = helper.composeLink(attributes);"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/global-search/global-search.js",
+    "line": 213,
+    "code": "window.location.href =item.url;"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/lead-capture/form.js",
+    "line": 229,
+    "code": "document.location.href = result.redirectUrl;"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/modals/compose-email.js",
+    "line": 133,
+    "code": "this.once('after:render', () => document.location.href = helper.composeLink(attributes));"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/notification/items/message.js",
+    "line": 92,
+    "code": "document.location.href = helper.composeLink(attributes);"
+  },
+  {
+    "rule": "espo-js-location-assign-nonliteral",
+    "path": "client/src/views/record/list-base.ts",
+    "line": 1052,
+    "code": "window.location.href = `${this.getBasePath()}?entryPoint=download&id=${attachmentId}`;"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 352,
+    "code": "return new Handlebars.SafeString(`<img src=\"img/${img}\" alt=\"img\">`);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 380,
+    "code": "return new Handlebars.SafeString(contents);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 528,
+    "code": "return new Handlebars.SafeString($li.get(0).outerHTML);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 586,
+    "code": "return new Handlebars.SafeString($button.get(0).outerHTML);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 602,
+    "code": "return new Handlebars.SafeString(text);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 714,
+    "code": "return new Handlebars.SafeString(html);"
+  },
+  {
+    "rule": "espo-js-safestring-nonliteral",
+    "path": "client/src/view-helper.js",
+    "line": 826,
+    "code": "return new Handlebars.SafeString(text);"
+  },
+  {
+    "rule": "espo-php-shell-exec-nonliteral",
+    "path": "application/Espo/Core/ApplicationRunners/Daemon.php",
+    "line": 98,
+    "code": "$process = new Process([$phpExecutablePath, 'cron.php']);"
+  },
+  {
+    "rule": "espo-php-shell-exec-nonliteral",
+    "path": "application/Espo/Core/Console/Commands/Upgrade.php",
+    "line": 377,
+    "code": "$shellResult = shell_exec($command);"
+  },
+  {
+    "rule": "espo-php-shell-exec-nonliteral",
+    "path": "application/Espo/Core/Upgrades/Migration/StepRunner.php",
+    "line": 53,
+    "code": "$process = new Process([$phpExecutablePath, $command, 'migration-version-step', \"--step=$step\"]);"
+  },
+  {
+    "rule": "espo-php-shell-exec-nonliteral",
+    "path": "application/Espo/Core/WebSocket/Pusher.php",
+    "line": 128,
+    "code": "$process = new Process($checkCommand);"
+  },
+  {
+    "rule": "espo-php-shell-exec-nonliteral",
+    "path": "application/Espo/Core/WebSocket/Pusher.php",
+    "line": 400,
+    "code": "$process = new Process($command);"
+  },
+  {
+    "rule": "espo-php-handlebars-safestring-nonliteral",
+    "path": "application/Espo/Core/Htmlizer/Helper/Result.php",
+    "line": 44,
+    "code": "$obj->value = new SafeString($value);"
+  },
+  {
+    "rule": "espo-php-handlebars-safestring-nonliteral",
+    "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
+    "line": 348,
+    "code": "return new \\DevTheorem\\Handlebars\\SafeString(\"?entryPoint=attachment&id=\" . $id);"
+  },
+  {
+    "rule": "espo-php-handlebars-safestring-nonliteral",
+    "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
+    "line": 395,
+    "code": "return new \\DevTheorem\\Handlebars\\SafeString($html);"
+  },
+  {
+    "rule": "espo-php-handlebars-safestring-nonliteral",
+    "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
+    "line": 480,
+    "code": "return new \\DevTheorem\\Handlebars\\SafeString(\"<barcodeimage data=\\\"$paramsString\\\"/>\");"
+  },
+  {
+    "rule": "espo-php-handlebars-safestring-nonliteral",
+    "path": "application/Espo/Core/Htmlizer/Htmlizer.php",
+    "line": 581,
+    "code": "return new \\DevTheorem\\Handlebars\\SafeString($html);"
+  }
 ]

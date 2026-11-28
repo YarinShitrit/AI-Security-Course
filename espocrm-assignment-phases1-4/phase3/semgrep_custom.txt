@@ -1,280 +1,863 @@
-Semgrep custom rules — 139 findings
-======================================================================
-[espo-js-html-sink-nonliteral] client/modules/crm/src/views/contact/fields/accounts.js:126
-    return $('<div>')
-[espo-js-html-sink-nonliteral] client/modules/crm/src/views/contact/fields/accounts.js:139
-    const $el = $('<div>').html(html);
-[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/abstract/chart.js:299
-    const $text = $('<span>').html(this.translate('No Data')).addClass('text-muted');
-[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/calendar.js:102
-    $headerSpan.html($container.get(0).innerHTML);
-[espo-js-html-sink-nonliteral] client/modules/crm/src/views/dashlets/sales-pipeline.js:168
-    $container.html(html);
-[espo-js-html-sink-nonliteral] client/src/components/controls.ts:233
-    props.innerHTML = options.html;
-[espo-js-html-sink-nonliteral] client/src/components/controls.ts:236
-    props.innerHTML = options.iconHtml + props.innerHTML;
-[espo-js-html-sink-nonliteral] client/src/components/controls.ts:252
-    div.innerHTML = options.iconHtml;
-[espo-js-html-sink-nonliteral] client/src/helpers/misc/mailto.js:148
-    const $div = $('<div>').html(value);
-[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:351
-    $editable.html(value);
-[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:361
-    $editable.html(html);
-[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:397
-    $editable.html(value);
-[espo-js-html-sink-nonliteral] client/src/helpers/misc/summernote-custom.js:713
-    $dimensionDisplay.html(dim.c + ' x ' + dim.r);
-[espo-js-html-sink-nonliteral] client/src/ui.ts:451
-    $('<div>')
-[espo-js-html-sink-nonliteral] client/src/ui/dialog.ts:425
-    $('<span />')
-[espo-js-html-sink-nonliteral] client/src/view-helper.js:496
-    const $a = $('<a>')
-[espo-js-html-sink-nonliteral] client/src/view-helper.js:564
-    const $button = $(tag)
-[espo-js-html-sink-nonliteral] client/src/views/admin/extensions/index.js:155
-    this.$el.find('.message-container').html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/admin/extensions/index.js:167
-    this.$el.find('.notify-text').html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/admin/field-manager/index.js:216
-    $('#fields-content').html(this.translate('selectEntityType', 'messages', 'Admin'));
-[espo-js-html-sink-nonliteral] client/src/views/admin/integrations/index.js:136
-    $('#integration-content').html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/admin/integrations/index.js:146
-    this.$header.show().html(this.translate(this.integration, 'titles', 'Integration'));
-[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/grid.js:259
-    this.$style = $('<style>').html(styleCss).appendTo($('body'));
-[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/index.js:336
-    $('#layout-content').html(this.translate('selectLayout', 'messages', 'Admin'));
-[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/index.js:364
-    $header.show().html(html);
-[espo-js-html-sink-nonliteral] client/src/views/admin/layouts/rows.js:72
-    this.$style = $('<style>').html(styleCss).appendTo($('body'));
-[espo-js-html-sink-nonliteral] client/src/views/admin/link-manager/index.js:311
-    $header
-[espo-js-html-sink-nonliteral] client/src/views/admin/upgrade/index.js:91
-    this.$el.find('.message-container').html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/admin/upgrade/index.js:141
-    this.$el.find('.notify-text').html(text);
-[espo-js-html-sink-nonliteral] client/src/views/clear-cache.js:59
-    this.$el.find('.message-container span').html(this.translate('Cache has been cleared'));
-[espo-js-html-sink-nonliteral] client/src/views/dashlets/abstract/record-list.js:122
-    this.$el.find('.list-container')
-[espo-js-html-sink-nonliteral] client/src/views/dashlets/abstract/record-list.js:129
-    this.$el.find('.list-container').html(this.translate('No Access'));
-[espo-js-html-sink-nonliteral] client/src/views/detail.ts:588
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/edit.ts:199
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/email-account/fields/folders.js:194
-    div.innerHTML = html;
-[espo-js-html-sink-nonliteral] client/src/views/email/detail.js:546
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/email/fields/body.js:187
-    container.innerHTML = contents;
-[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:112
-    const $div = $('<div>').html(bodyPlain);
-[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:240
-    value = $('<div>').html(value).text();
-[espo-js-html-sink-nonliteral] client/src/views/email/record/compose.js:286
-    const $div = $('<div>').html(value);
-[espo-js-html-sink-nonliteral] client/src/views/fields/array.ts:704
-    $('<div>')
-[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:533
-    $loading.html(this.translate('Ready'));
-[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:539
-    $att.find('.preview').html(previewHtml);
-[espo-js-html-sink-nonliteral] client/src/views/fields/attachment-multiple.ts:659
-    $uploadingMsg.html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:677
-    $uploadingMsg.html(msg);
-[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:796
-    $att.find('.preview').html(previewHtml);
-[espo-js-html-sink-nonliteral] client/src/views/fields/file.ts:798
-    $loading.html(this.translate('Ready'));
-[espo-js-html-sink-nonliteral] client/src/views/fields/link-multiple-with-columns.js:221
-    return $('<div>')
-[espo-js-html-sink-nonliteral] client/src/views/fields/link-multiple.ts:809
-    .map(item => $('<div>')
-[espo-js-html-sink-nonliteral] client/src/views/fields/url-multiple.ts:177
-    $item.find('span.text').html(
-[espo-js-html-sink-nonliteral] client/src/views/fields/user.js:204
-    $el.html(name + '&nbsp');
-[espo-js-html-sink-nonliteral] client/src/views/fields/wysiwyg.ts:661
-    this.$summernote.html(contents);
-[espo-js-html-sink-nonliteral] client/src/views/fields/wysiwyg.ts:824
-    div.innerHTML = html;
-[espo-js-html-sink-nonliteral] client/src/views/import/step1.js:553
-    const $cell = $('<td>').html(this.getHelper().sanitizeHtml(value));
-[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:137
-    div.innerHTML = html;
-[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:163
-    a.innerHTML += `<span class="check-icon fas fa-check pull-right"></span>`;
-[espo-js-html-sink-nonliteral] client/src/views/lead-capture/fields/field-list.js:181
-    text.innerHTML += ' *';
-[espo-js-html-sink-nonliteral] client/src/views/list-related.ts:753
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/list-with-categories.ts:760
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/list.ts:730
-    root.insertAdjacentHTML('afterbegin', iconHtml);
-[espo-js-html-sink-nonliteral] client/src/views/list.ts:737
-    root.insertAdjacentHTML('beforeend', ' · ' + label);
-[espo-js-html-sink-nonliteral] client/src/views/modals/compose-email.js:251
-    this.$el.find('button[data-name="cancel"]').html(this.translate('Close'));
-[espo-js-html-sink-nonliteral] client/src/views/modals/edit.js:461
-    $(this.containerElement).find('.modal-header .modal-title-text')
-[espo-js-html-sink-nonliteral] client/src/views/modals/password-change-request.js:174
-    this.$el.find('.msg-box').html('<span class="text-success">' + msg + '</span>');
-[espo-js-html-sink-nonliteral] client/src/views/notification/badge.js:287
-    this.$number.removeClass('hidden').html(count.toString());
-[espo-js-html-sink-nonliteral] client/src/views/record/panels/relationship.js:649
-    this.$el.closest('.panel')
-[espo-js-html-sink-nonliteral] client/src/views/record/search.ts:961
-    this.filtersLabel.innerHTML = this.currentFilterLabelList
-[espo-js-html-sink-nonliteral] client/src/views/scheduled-job/list.js:55
-    this.$el.find('.cronjob .message').html(data.message);
-[espo-js-html-sink-nonliteral] client/src/views/scheduled-job/list.js:56
-    this.$el.find('.cronjob .command').html('<strong>' + data.command + '</strong>');
-[espo-js-html-sink-nonliteral] client/src/views/site/master.js:143
-    footerView.$el.html(decText);
-[espo-js-html-sink-nonliteral] client/src/views/stream/notes/assign.js:170
-    span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
-[espo-js-html-sink-nonliteral] client/src/views/stream/notes/create.js:176
-    span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
-[espo-js-html-sink-nonliteral] public/install/js/install.js:501
-    $('#msg-box').html(message);
-[espo-js-location-assign-nonliteral] client/src/app.js:968
-    setTimeout(() => window.location.href = redirectUrl, 50);
-[espo-js-location-assign-nonliteral] client/src/handlers/import.js:46
-    window.location = this.view.getBasePath() + '?entryPoint=download&id=' + data.attachmentId;
-[espo-js-location-assign-nonliteral] client/src/handlers/login/oidc.js:140
-    proxy.location.href = url;
-[espo-js-location-assign-nonliteral] client/src/views/admin/entity-manager/modals/export.js:157
-    window.location = this.getBasePath() + '?entryPoint=download&id=' + response.id;
-[espo-js-location-assign-nonliteral] client/src/views/fields/email.ts:491
-    document.location.href = helper.composeLink(attributes);
-[espo-js-location-assign-nonliteral] client/src/views/fields/text.ts:575
-    document.location.href = helper.composeLink(attributes);
-[espo-js-location-assign-nonliteral] client/src/views/global-search/global-search.js:213
-    window.location.href =item.url;
-[espo-js-location-assign-nonliteral] client/src/views/lead-capture/form.js:229
-    document.location.href = result.redirectUrl;
-[espo-js-location-assign-nonliteral] client/src/views/modals/compose-email.js:133
-    this.once('after:render', () => document.location.href = helper.composeLink(attributes));
-[espo-js-location-assign-nonliteral] client/src/views/notification/items/message.js:92
-    document.location.href = helper.composeLink(attributes);
-[espo-js-location-assign-nonliteral] client/src/views/o-auth-account/records/panels/connection.js:239
-    proxy.location.href = url;
-[espo-js-location-assign-nonliteral] client/src/views/record/list-base.ts:1052
-    window.location.href = `${this.getBasePath()}?entryPoint=download&id=${attachmentId}`;
-[espo-js-safestring-nonliteral] client/src/view-helper.js:352
-    return new Handlebars.SafeString(`<img src="img/${img}" alt="img">`);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:352
-    return new Handlebars.SafeString(`<img src="img/${img}" alt="img">`);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:380
-    return new Handlebars.SafeString(contents);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:380
-    return new Handlebars.SafeString(contents);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:528
-    return new Handlebars.SafeString($li.get(0).outerHTML);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:528
-    return new Handlebars.SafeString($li.get(0).outerHTML);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:586
-    return new Handlebars.SafeString($button.get(0).outerHTML);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:586
-    return new Handlebars.SafeString($button.get(0).outerHTML);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:602
-    return new Handlebars.SafeString(text);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:602
-    return new Handlebars.SafeString(text);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:714
-    return new Handlebars.SafeString(html);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:714
-    return new Handlebars.SafeString(html);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:826
-    return new Handlebars.SafeString(text);
-[espo-js-safestring-nonliteral] client/src/view-helper.js:826
-    return new Handlebars.SafeString(text);
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Helper/Result.php:44
-    $obj->value = new SafeString($value);
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Helper/SafeString.php:40
-    $this->internalSafeString = new SafeStringHandlebars($value);
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:348
-    return new \DevTheorem\Handlebars\SafeString("?entryPoint=attachment&id=" . $id);
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:395
-    return new \DevTheorem\Handlebars\SafeString($html);
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:480
-    return new \DevTheorem\Handlebars\SafeString("<barcodeimage data=\"$paramsString\"/>");
-[espo-php-handlebars-safestring-nonliteral] application/Espo/Core/Htmlizer/Htmlizer.php:581
-    return new \DevTheorem\Handlebars\SafeString($html);
-[espo-php-raw-sql-concat] application/Espo/Core/Htmlizer/Htmlizer.php:734
-    $elements = $xpath->query("//*[@$attribute]");
-[espo-php-raw-sql-concat] application/Espo/Core/Repositories/CategoryTree.php:134
-    $select = $em->getQueryBuilder()
-[espo-php-raw-sql-concat] application/Espo/Core/Repositories/CategoryTree.php:134
-    $select = $em->getQueryBuilder()
-[espo-php-raw-sql-concat] application/Espo/Core/Utils/Database/Dbal/Drivers/PostgreSQLCustomDriver.php:116
-    $connection->exec('SET NAMES \'' . $params['charset'] . '\'');
-[espo-php-raw-sql-concat] application/Espo/Core/Utils/Database/DetailsProviders/PostgresqlDetailsProvider.php:72
-    $sth = $this->pdo->query($sql);
-[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/Service.php:686
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/Service.php:877
-    $unionBuilder->query($subQuery);
-[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Activities/UpcomingService.php:136
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/Calendar/Service.php:187
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Modules/Crm/Tools/TargetList/OptOutService.php:154
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/ORM/Executor/DefaultSqlExecutor.php:83
-    $sth = $this->pdo->query($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/BaseLocker.php:73
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/BaseLocker.php:92
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:86
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:103
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:119
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/Locker/MysqlLocker.php:136
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:186
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:193
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/ORM/TransactionManager.php:200
-    $this->pdo->exec($sql);
-[espo-php-raw-sql-concat] application/Espo/Tools/EmailNotification/Processor.php:161
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Tools/GlobalSearch/Service.php:109
-    $builder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
-    return UnionBuilder::create()
-[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
-    return UnionBuilder::create()
-[espo-php-raw-sql-concat] application/Espo/Tools/Notification/RecordService.php:545
-    return UnionBuilder::create()
-[espo-php-raw-sql-concat] application/Espo/Tools/Stream/GlobalRecordService.php:300
-    $unionBuilder->query($query);
-[espo-php-raw-sql-concat] application/Espo/Tools/Stream/UserRecordService.php:452
-    $builder->query($query);
-[espo-php-raw-sql-concat] upgrades/5.8/scripts/AfterUpgrade.php:83
-    $pdo->query($q);
-[espo-php-raw-sql-concat] upgrades/5.8/scripts/AfterUpgrade.php:133
-    $pdo->query($sql);
-[espo-php-shell-exec-nonliteral] application/Espo/Core/ApplicationRunners/Daemon.php:98
-    $process = new Process([$phpExecutablePath, 'cron.php']);
-[espo-php-shell-exec-nonliteral] application/Espo/Core/Console/Commands/Upgrade.php:377
-    $shellResult = shell_exec($command);
-[espo-php-shell-exec-nonliteral] application/Espo/Core/Upgrades/Migration/StepRunner.php:53
-    $process = new Process([$phpExecutablePath, $command, 'migration-version-step', "--step=$step"]);
-[espo-php-shell-exec-nonliteral] application/Espo/Core/WebSocket/Pusher.php:128
-    $process = new Process($checkCommand);
-[espo-php-shell-exec-nonliteral] application/Espo/Core/WebSocket/Pusher.php:400
-    $process = new Process($command);
+                     
+                     
+┌───────────────────┐
+│ 132 Code Findings │
+└───────────────────┘
+                                                       
+    application/Espo/Core/ApplicationRunners/Daemon.php
+    ❯❱ espo-php-shell-exec-nonliteral
+          ❰❰ Blocking ❱❱
+          Process/shell execution with a non-literal argument. Triage whether the value is request-derived and
+          whether it is escaped (escapeshellarg).                                                             
+                                                                                                              
+           98┆ $process = new Process([$phpExecutablePath, 'cron.php']);
+                                                      
+    application/Espo/Core/Console/Commands/Upgrade.php
+    ❯❱ espo-php-shell-exec-nonliteral
+          ❰❰ Blocking ❱❱
+          Process/shell execution with a non-literal argument. Triage whether the value is request-derived and
+          whether it is escaped (escapeshellarg).                                                             
+                                                                                                              
+          377┆ $shellResult = shell_exec($command);
+                                                    
+    application/Espo/Core/Htmlizer/Helper/Result.php
+    ❯❱ espo-php-handlebars-safestring-nonliteral
+          ❰❰ Blocking ❱❱
+          PHP Handlebars SafeString built from a non-literal; output is not escaped. Triage whether
+          template/record data reaching it can be attacker-controlled.                             
+                                                                                                   
+           44┆ $obj->value = new SafeString($value);
+                                               
+    application/Espo/Core/Htmlizer/Htmlizer.php
+    ❯❱ espo-php-handlebars-safestring-nonliteral
+          ❰❰ Blocking ❱❱
+          PHP Handlebars SafeString built from a non-literal; output is not escaped. Triage whether
+          template/record data reaching it can be attacker-controlled.                             
+                                                                                                   
+          348┆ return new \DevTheorem\Handlebars\SafeString("?entryPoint=attachment&id=" . $id);
+            ⋮┆----------------------------------------
+          395┆ return new \DevTheorem\Handlebars\SafeString($html);
+            ⋮┆----------------------------------------
+          480┆ return new \DevTheorem\Handlebars\SafeString("<barcodeimage data=\"$paramsString\"/>");
+            ⋮┆----------------------------------------
+          581┆ return new \DevTheorem\Handlebars\SafeString($html);
+   
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          734┆ $elements = $xpath->query("//*[@$attribute]");
+                                                       
+    application/Espo/Core/Repositories/CategoryTree.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          134┆ $select = $em->getQueryBuilder()
+          135┆     ->union()
+          136┆     ->all()
+          137┆     ->query($subSelect1)
+            ⋮┆----------------------------------------
+          134┆ $select = $em->getQueryBuilder()
+          135┆     ->union()
+          136┆     ->all()
+          137┆     ->query($subSelect1)
+          138┆     ->query($subSelect2)
+                                                           
+    application/Espo/Core/Upgrades/Migration/StepRunner.php
+    ❯❱ espo-php-shell-exec-nonliteral
+          ❰❰ Blocking ❱❱
+          Process/shell execution with a non-literal argument. Triage whether the value is request-derived and
+          whether it is escaped (escapeshellarg).                                                             
+                                                                                                              
+           53┆ $process = new Process([$phpExecutablePath, $command, 'migration-version-step', "--
+               step=$step"]);                                                                     
+                                                                                
+    application/Espo/Core/Utils/Database/Dbal/Drivers/PostgreSQLCustomDriver.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          116┆ $connection->exec('SET NAMES \'' . $params['charset'] . '\'');
+                                                                                   
+    application/Espo/Core/Utils/Database/Dbal/Platforms/PostgreSQLSchemaManager.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           86┆ return $this->connection->executeQuery($sql, $params);
+                                                                                       
+    application/Espo/Core/Utils/Database/DetailsProviders/PostgresqlDetailsProvider.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           72┆ $sth = $this->pdo->query($sql);
+                                                                                          
+    application/Espo/Core/Utils/Database/Schema/RebuildActions/PrepareForFulltextIndex.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           98┆ $connection->executeQuery($alterSql);
+                                                                 
+    application/Espo/Core/Utils/Database/Schema/SchemaManager.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          240┆ $connection->executeQuery($sql);
+                                              
+    application/Espo/Core/WebSocket/Pusher.php
+    ❯❱ espo-php-shell-exec-nonliteral
+          ❰❰ Blocking ❱❱
+          Process/shell execution with a non-literal argument. Triage whether the value is request-derived and
+          whether it is escaped (escapeshellarg).                                                             
+                                                                                                              
+          128┆ $process = new Process($checkCommand);
+            ⋮┆----------------------------------------
+          400┆ $process = new Process($command);
+                                                             
+    application/Espo/Modules/Crm/Tools/Activities/Service.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          686┆ $builder->query($query);
+            ⋮┆----------------------------------------
+          877┆ $unionBuilder->query($subQuery);
+                                                                     
+    application/Espo/Modules/Crm/Tools/Activities/UpcomingService.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          136┆ $builder->query($query);
+                                                           
+    application/Espo/Modules/Crm/Tools/Calendar/Service.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          187┆ $builder->query($query);
+                                                                   
+    application/Espo/Modules/Crm/Tools/TargetList/OptOutService.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          154┆ $builder->query($query);
+                                                        
+    application/Espo/ORM/Executor/DefaultSqlExecutor.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           83┆ $sth = $this->pdo->query($sql);
+                                              
+    application/Espo/ORM/Locker/BaseLocker.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           73┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+           92┆ $this->pdo->exec($sql);
+                                               
+    application/Espo/ORM/Locker/MysqlLocker.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           86┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+          103┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+          119┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+          136┆ $this->pdo->exec($sql);
+                                               
+    application/Espo/ORM/TransactionManager.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          186┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+          193┆ $this->pdo->exec($sql);
+            ⋮┆----------------------------------------
+          200┆ $this->pdo->exec($sql);
+                                                          
+    application/Espo/Tools/EmailNotification/Processor.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          161┆ $builder->query($query);
+                                                   
+    application/Espo/Tools/GlobalSearch/Service.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          109┆ $builder->query($query);
+                                                         
+    application/Espo/Tools/Notification/RecordService.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          545┆ return UnionBuilder::create()
+          546┆     ->query($noteGroupBuilder->build())
+            ⋮┆----------------------------------------
+          545┆ return UnionBuilder::create()
+          546┆     ->query($noteGroupBuilder->build())
+          547┆     ->query($emailGroupBuilder->build())
+            ⋮┆----------------------------------------
+          545┆ return UnionBuilder::create()
+          546┆     ->query($noteGroupBuilder->build())
+          547┆     ->query($emailGroupBuilder->build())
+          548┆     ->query($restBuilder->build())
+                                                         
+    application/Espo/Tools/Stream/GlobalRecordService.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          300┆ $unionBuilder->query($query);
+                                                       
+    application/Espo/Tools/Stream/UserRecordService.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+          452┆ $builder->query($query);
+                                                           
+    client/modules/crm/src/views/contact/fields/accounts.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          126┆ return $('<div>')
+          127┆     .addClass('link-multiple-item')
+          128┆     .html(item)
+            ⋮┆----------------------------------------
+          139┆ const $el = $('<div>').html(html);
+                                                           
+    client/modules/crm/src/views/dashlets/abstract/chart.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          299┆ const $text = $('<span>').html(this.translate('No Data')).addClass('text-muted');
+                                                     
+    client/modules/crm/src/views/dashlets/calendar.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          102┆ $headerSpan.html($container.get(0).innerHTML);
+                                                           
+    client/modules/crm/src/views/dashlets/sales-pipeline.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          168┆ $container.html(html);
+                     
+    client/src/app.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          968┆ setTimeout(() => window.location.href = redirectUrl, 50);
+                                     
+    client/src/components/controls.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          233┆ props.innerHTML = options.html;
+            ⋮┆----------------------------------------
+          236┆ props.innerHTML = options.iconHtml + props.innerHTML;
+            ⋮┆----------------------------------------
+          252┆ div.innerHTML = options.iconHtml;
+                                 
+    client/src/handlers/import.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+           46┆ window.location = this.view.getBasePath() + '?entryPoint=download&id=' + data.attachmentId;
+                                     
+    client/src/helpers/misc/mailto.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          148┆ const $div = $('<div>').html(value);
+                                                
+    client/src/helpers/misc/summernote-custom.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          351┆ $editable.html(value);
+            ⋮┆----------------------------------------
+          361┆ $editable.html(html);
+            ⋮┆----------------------------------------
+          397┆ $editable.html(value);
+            ⋮┆----------------------------------------
+          713┆ $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+                    
+    client/src/ui.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          451┆ $('<div>')
+          452┆     .addClass('message')
+          453┆     .html(sanitizedMessage)
+                           
+    client/src/ui/dialog.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          425┆ $('<span />')
+          426┆     .addClass('modal-title-text')
+          427┆     .html(this.header)
+                             
+    client/src/view-helper.js
+    ❯❱ espo-js-safestring-nonliteral
+          ❰❰ Blocking ❱❱
+          Handlebars.SafeString constructed from a non-literal; output is not HTML-escaped. Triage whether
+          caller data can be attacker-controlled.                                                         
+                                                                                                          
+          352┆ return new Handlebars.SafeString(`<img src="img/${img}" alt="img">`);
+            ⋮┆----------------------------------------
+          380┆ return new Handlebars.SafeString(contents);
+   
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          496┆ const $a = $('<a>')
+          497┆     .attr('role', 'button')
+          498┆     .attr('tabindex', '0')
+          499┆     .attr('data-name', name)
+          500┆     .addClass(options.hash.className || '')
+          501┆     .addClass('action')
+          502┆     .html(html);
+   
+    ❯❱ espo-js-safestring-nonliteral
+          ❰❰ Blocking ❱❱
+          Handlebars.SafeString constructed from a non-literal; output is not HTML-escaped. Triage whether
+          caller data can be attacker-controlled.                                                         
+                                                                                                          
+          528┆ return new Handlebars.SafeString($li.get(0).outerHTML);
+   
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          564┆ const $button = $(tag)
+          565┆     .addClass('btn action')
+          566┆     .addClass(options.hash.className || '')
+          567┆     .addClass(options.hash.hidden ? 'hidden' : '')
+          568┆     .addClass(options.hash.disabled ? 'disabled' : '')
+          569┆     .attr('data-action', name)
+          570┆     .attr('data-name', name)
+          571┆     .addClass('btn-' + style)
+          572┆     .html(html);
+   
+    ❯❱ espo-js-safestring-nonliteral
+          ❰❰ Blocking ❱❱
+          Handlebars.SafeString constructed from a non-literal; output is not HTML-escaped. Triage whether
+          caller data can be attacker-controlled.                                                         
+                                                                                                          
+          586┆ return new Handlebars.SafeString($button.get(0).outerHTML);
+            ⋮┆----------------------------------------
+          602┆ return new Handlebars.SafeString(text);
+            ⋮┆----------------------------------------
+          714┆ return new Handlebars.SafeString(html);
+            ⋮┆----------------------------------------
+          826┆ return new Handlebars.SafeString(text);
+                                                          
+    client/src/views/admin/entity-manager/modals/export.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          157┆ window.location = this.getBasePath() + '?entryPoint=download&id=' + response.id;
+                                              
+    client/src/views/admin/extensions/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          155┆ this.$el.find('.message-container').html(msg);
+            ⋮┆----------------------------------------
+          167┆ this.$el.find('.notify-text').html(msg);
+                                                 
+    client/src/views/admin/field-manager/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          216┆ $('#fields-content').html(this.translate('selectEntityType', 'messages', 'Admin'));
+                                                
+    client/src/views/admin/integrations/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          136┆ $('#integration-content').html(msg);
+            ⋮┆----------------------------------------
+          146┆ this.$header.show().html(this.translate(this.integration, 'titles', 'Integration'));
+                                          
+    client/src/views/admin/layouts/grid.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          259┆ this.$style = $('<style>').html(styleCss).appendTo($('body'));
+                                           
+    client/src/views/admin/layouts/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          336┆ $('#layout-content').html(this.translate('selectLayout', 'messages', 'Admin'));
+            ⋮┆----------------------------------------
+          364┆ $header.show().html(html);
+                                          
+    client/src/views/admin/layouts/rows.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+           72┆ this.$style = $('<style>').html(styleCss).appendTo($('body'));
+                                                
+    client/src/views/admin/link-manager/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          311┆ $header
+          312┆     .show()
+          313┆     .html(this.getLanguage().translate(this.scope, 'scopeNames'));
+                                           
+    client/src/views/admin/upgrade/index.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+           91┆ this.$el.find('.message-container').html(msg);
+            ⋮┆----------------------------------------
+          141┆ this.$el.find('.notify-text').html(text);
+                                   
+    client/src/views/clear-cache.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+           59┆ this.$el.find('.message-container span').html(this.translate('Cache has been cleared'));
+                                                     
+    client/src/views/dashlets/abstract/record-list.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          122┆ this.$el.find('.list-container')
+          123┆     .html(this.translate('selectEntityType', 'messages', 'DashletOptions'));
+            ⋮┆----------------------------------------
+          129┆ this.$el.find('.list-container').html(this.translate('No Access'));
+                              
+    client/src/views/detail.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          588┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+                            
+    client/src/views/edit.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          199┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+                                                    
+    client/src/views/email-account/fields/folders.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          194┆ div.innerHTML = html;
+                                    
+    client/src/views/email/detail.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          546┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+                                         
+    client/src/views/email/fields/body.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          187┆ container.innerHTML = contents;
+                                            
+    client/src/views/email/record/compose.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          112┆ const $div = $('<div>').html(bodyPlain);
+            ⋮┆----------------------------------------
+          240┆ value = $('<div>').html(value).text();
+            ⋮┆----------------------------------------
+          286┆ const $div = $('<div>').html(value);
+                                    
+    client/src/views/fields/array.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          704┆ $('<div>')
+          705┆     .addClass(itemClassName)
+          706┆     .html(item as string)
+                                                  
+    client/src/views/fields/attachment-multiple.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          533┆ $loading.html(this.translate('Ready'));
+            ⋮┆----------------------------------------
+          539┆ $att.find('.preview').html(previewHtml);
+            ⋮┆----------------------------------------
+          659┆ $uploadingMsg.html(msg);
+                                    
+    client/src/views/fields/email.ts
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          491┆ document.location.href = helper.composeLink(attributes);
+                                   
+    client/src/views/fields/file.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          677┆ $uploadingMsg.html(msg);
+            ⋮┆----------------------------------------
+          796┆ $att.find('.preview').html(previewHtml);
+            ⋮┆----------------------------------------
+          798┆ $loading.html(this.translate('Ready'));
+                                                         
+    client/src/views/fields/link-multiple-with-columns.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          221┆ return $('<div>')
+          222┆     .addClass('link-multiple-item')
+          223┆     .html(item)
+                                            
+    client/src/views/fields/link-multiple.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          809┆ .map(item => $('<div>')
+          810┆     .addClass('link-multiple-item')
+          811┆     .html(item)
+                                   
+    client/src/views/fields/text.ts
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          575┆ document.location.href = helper.composeLink(attributes);
+                                           
+    client/src/views/fields/url-multiple.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          177┆ $item.find('span.text').html(
+          178┆     $('<a>')
+          179┆         .attr('href', this.prepareUrl(value))
+          180┆         .css('user-drag', 'none')
+          181┆         .attr('target', '_blank')
+          182┆         .text(this.decodeURI(value)) as any
+          183┆ );
+                                   
+    client/src/views/fields/user.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          204┆ $el.html(name + '&nbsp');
+                                      
+    client/src/views/fields/wysiwyg.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          661┆ this.$summernote.html(contents);
+            ⋮┆----------------------------------------
+          824┆ div.innerHTML = html;
+                                                   
+    client/src/views/global-search/global-search.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          213┆ window.location.href =item.url;
+                                    
+    client/src/views/import/step1.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          553┆ const $cell = $('<td>').html(this.getHelper().sanitizeHtml(value));
+                                                      
+    client/src/views/lead-capture/fields/field-list.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          137┆ div.innerHTML = html;
+            ⋮┆----------------------------------------
+          163┆ a.innerHTML += `<span class="check-icon fas fa-check pull-right"></span>`;
+            ⋮┆----------------------------------------
+          181┆ text.innerHTML += ' *';
+                                         
+    client/src/views/lead-capture/form.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          229┆ document.location.href = result.redirectUrl;
+                                    
+    client/src/views/list-related.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          753┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+                                            
+    client/src/views/list-with-categories.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          760┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+                            
+    client/src/views/list.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          730┆ root.insertAdjacentHTML('afterbegin', iconHtml);
+            ⋮┆----------------------------------------
+          737┆ root.insertAdjacentHTML('beforeend', ' · ' + label);
+                                            
+    client/src/views/modals/compose-email.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          133┆ this.once('after:render', () => document.location.href = helper.composeLink(attributes));
+   
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          251┆ this.$el.find('button[data-name="cancel"]').html(this.translate('Close'));
+                                   
+    client/src/views/modals/edit.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          461┆ $(this.containerElement).find('.modal-header .modal-title-text')
+          462┆     .html(this.composeHeaderHtml());
+                                                      
+    client/src/views/modals/password-change-request.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          174┆ this.$el.find('.msg-box').html('<span class="text-success">' + msg + '</span>');
+                                          
+    client/src/views/notification/badge.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          287┆ this.$number.removeClass('hidden').html(count.toString());
+                                                  
+    client/src/views/notification/items/message.js
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+           92┆ document.location.href = helper.composeLink(attributes);
+                                        
+    client/src/views/record/list-base.ts
+    ❯❱ espo-js-location-assign-nonliteral
+          ❰❰ Blocking ❱❱
+          window.location / href assigned a non-literal. Triage whether a javascript: scheme or untrusted URL
+          can reach it.                                                                                      
+                                                                                                             
+          1052┆ window.location.href = `${this.getBasePath()}?entryPoint=download&id=${attachmentId}`;
+                                                  
+    client/src/views/record/panels/relationship.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          649┆ this.$el.closest('.panel')
+          650┆     .find('> .panel-heading > .panel-title > span')
+          651┆     .html(this.titleHtml);
+                                     
+    client/src/views/record/search.ts
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          961┆ this.filtersLabel.innerHTML = this.currentFilterLabelList
+          962┆     .map(it => this.getHelper().escapeString(it))
+          963┆     .join(' &middot; ');
+                                          
+    client/src/views/scheduled-job/list.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+           55┆ this.$el.find('.cronjob .message').html(data.message);
+            ⋮┆----------------------------------------
+           56┆ this.$el.find('.cronjob .command').html('<strong>' + data.command + '</strong>');
+                                   
+    client/src/views/site/master.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          143┆ footerView.$el.html(decText);
+                                           
+    client/src/views/stream/notes/assign.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          170┆ span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
+                                           
+    client/src/views/stream/notes/create.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          176┆ span.innerHTML = this.getHelper().getAvatarHtml(it.id, 'small', 16, 'avatar-link');
+                                
+    public/install/js/install.js
+    ❯❱ espo-js-html-sink-nonliteral
+          ❰❰ Blocking ❱❱
+          DOM HTML sink assigned/called with a non-literal value. Triage whether the value is attacker-
+          influenced and whether it is sanitized/escaped first.                                        
+                                                                                                       
+          501┆ $('#msg-box').html(message);
+                                         
+    upgrades/5.8/scripts/AfterUpgrade.php
+    ❯❱ espo-php-raw-sql-concat
+          ❰❰ Blocking ❱❱
+          Raw SQL / query executed with a non-literal argument. Triage whether request data reaches it or
+          whether it is an ORM-composed query object.                                                    
+                                                                                                         
+           83┆ $pdo->query($q);
+            ⋮┆----------------------------------------
+          133┆ $pdo->query($sql);
