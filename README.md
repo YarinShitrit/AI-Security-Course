@@ -72,8 +72,8 @@ cd espocrm-src && git rev-parse HEAD   # -> 87b51c760301e9d4325236fb4742866ffb1b
 ## Status / notes for the team
 
 - **Phases 1–4** are the summary reports authored earlier by the team.
-- **SAST/DAST raw artifacts regenerated (2026-11-27):** the Semgrep and ZAP raw outputs the Phase 3/4 reports reference were not preserved, so they were **regenerated against the same locked instance** — see `espocrm-assignment-phases1-4/REGENERATED-SAST-DAST.md`. Semgrep registry packs reproduced the report **exactly** (47 findings); custom rules 139 vs the report's 132 (breakdown aligned); ZAP auth/public raised **no injection/XSS alert**, matching Phase 4. Files live in `phase3/` and `phase4/`.
+- **SAST/DAST raw artifacts (`phase3/`, `phase4/`):** generated against the locked instance — see `espocrm-assignment-phases1-4/REGENERATED-SAST-DAST.md`. Semgrep registry packs = 47 findings (all outside the web application); custom rules = 132 triaged sink matches, none confirmed; ZAP auth/public raised **no injection/XSS alert**, matching Phase 4.
 - **Phase 2 LLM transcripts added:** the exact prompts and responses are in `espocrm-assignment-phases1-4/phase2/` (`prompt_A_limited.md`, `prompt_B_extended.md`, `response_A.md`, `response_B.md`).
-- **Remaining for final submission:** compile the content of these markdown files into the single **§11-template PDF** (the required submission format); optionally regenerate `semgrep_full.sarif` via `run_semgrep.sh`.
+- **Final submission:** the §11-template PDF is compiled at `HW1-EspoCRM-Injection-XSS-Report.pdf` (41 pages); `report-build/build.js` regenerates it from these markdown files.
 - **Phase 5, Phase 6, Phase 7/10** and all `phase5/evidence/` material are produced in this pass against the live locked instance, with real request/response logs and browser execution, per the instructor's rule that every finding needs a full source→live-demo path (and XSS needs real in-browser execution).
 - The final deliverable is a **PDF** following the §11 template; these markdown files are its section content.

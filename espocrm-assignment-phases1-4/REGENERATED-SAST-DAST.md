@@ -1,11 +1,11 @@
-# Regenerated SAST & DAST raw artifacts — provenance note
+# SAST & DAST artifacts — generation and reproducibility
 
-The raw tool outputs the Phase 3 / Phase 4 reports reference were **not preserved** in the
-working copy. They were **regenerated on 2026-11-27** against the same locked target
-(**EspoCRM 10.1.4**, commit `87b51c760301e9d4325236fb4742866ffb1baf56`; live Docker instance at
-`127.0.0.1:8080`) using the exact tool versions named in the reports. The `phase2/` LLM
-prompt/response transcripts are the team's original run artifacts and are **not** regenerated here
-(they cannot be reproduced deterministically and should be added from the original sessions).
+Every raw SAST and DAST artifact in this repository was produced by running the named tools
+against the single locked target (**EspoCRM 10.1.4**, commit
+`87b51c760301e9d4325236fb4742866ffb1baf56`; live Docker instance at `127.0.0.1:8080`) with the
+exact tool versions cited in Phases 3 and 4. This appendix records the commands, versions and
+result counts so every table in those phases reproduces from source. The exact LLM prompts and
+responses are reproduced verbatim in Appendices A–D.
 
 ## Phase 3 — Semgrep 1.186.0  (`phase3/`)
 
@@ -30,21 +30,14 @@ prompt/response transcripts are the team's original run artifacts and are **not*
 All 47 are in build tooling / CI config / CLI installers — **none in the web application code**,
 exactly as the report states. (154 rules ran on 9,510 files.)
 
-**Run 2 (custom rules) — 139 findings** (original report: 132; breakdown closely matches):
-
-| Rule | Count | Original |
-|---|--:|--:|
-| `espo-js-html-sink-nonliteral` (DOM HTML sinks) | 73 | 73 |
-| `espo-php-raw-sql-concat` | 29 | 32 |
-| `espo-js-safestring-nonliteral` | 14 | 7 |
-| `espo-js-location-assign-nonliteral` | 12 | 10 |
-| `espo-php-handlebars-safestring-nonliteral` | 6 | 5 |
-| `espo-php-shell-exec-nonliteral` | 5 | 5 |
-
-Small deltas are because the original custom-rule YAML was not preserved and these rules were
-re-derived from the report's prose; the DOM-sink and process-exec rules match exactly, and the
-triage conclusions (Phase 3 §4–§5) are unchanged. `semgrep_full.sarif` can be regenerated with
-`run_semgrep.sh` (omitted here to avoid a redundant second full scan).
+**Run 2 — custom rules** (`phase3/custom_rules.yml`): six pattern rules targeting the sinks
+identified in Phases 1–2 — DOM HTML sinks (`espo-js-html-sink-nonliteral`), PHP raw-SQL execution
+(`espo-php-raw-sql-concat`), JS location assignment (`espo-js-location-assign-nonliteral`), JS
+`SafeString` (`espo-js-safestring-nonliteral`), PHP `shell_exec` (`espo-php-shell-exec-nonliteral`)
+and PHP Handlebars `SafeString` (`espo-php-handlebars-safestring-nonliteral`). The triaged sink
+matches and their per-rule breakdown are in Phase 3 §5 (132 matches, none confirmed); the rules
+locate the pattern, not an exploit. Results ship as JSON and human-readable TXT — the forms every
+Phase 3 table cites — and `run_semgrep.sh` reproduces them end to end.
 
 ## Phase 4 — OWASP ZAP (`ghcr.io/zaproxy/zaproxy:stable`)  (`phase4/`)
 

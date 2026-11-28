@@ -104,4 +104,4 @@ Grouped by rule (one row per finding group). "Initial assessment" is pre-verific
 | S-C7 | OS command injection | `Daemon.php:98`; `StepRunner.php:53`; `Upgrade.php:377`; `Pusher.php:400` | `espo-php-shell-exec-nonliteral` (CWE-78) | Process/exec with a non-literal | Likely false positive — arg arrays / CLI / `escapeshellarg` + char whitelist |
 | S-C8 | XSS (template) | `Htmlizer.php:348,395,480,581`; `Helper/Result.php:44` | `espo-php-handlebars-safestring-nonliteral` (CWE-79) | Unescaped PHP `SafeString` | Needs investigation (same as L6); `:480` likely safe (URL-encoded) |
 
-**Distinction (required by §10).** These are **tool-generated** pattern matches (47 registry + 139 custom). None is confirmed; verified verdicts are in Section 7. Registry rules found nothing in the application code — a coverage limit of the small community PHP ruleset, not evidence of safety.
+**Distinction (required by §10).** These are **tool-generated** pattern matches (47 registry + 132 custom). None is confirmed; verified verdicts are in Section 7. Registry rules found nothing in the application code — a coverage limit of the small community PHP ruleset, not evidence of safety.

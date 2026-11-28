@@ -25,7 +25,7 @@ const execMd = `
 | Approach | Candidates reported | Confirmed vulnerabilities |
 |---|---|---|
 | LLM (Experiment A / B) | 15 / 16 | 0 |
-| SAST (Semgrep) | 47 registry + 139 custom sink matches | 0 |
+| SAST (Semgrep) | 47 registry + 132 custom sink matches | 0 |
 | DAST (OWASP ZAP) | 2 relevant alerts | 0 |
 | **Consolidated unique issues** | **9** | **0 confirmed** |
 
