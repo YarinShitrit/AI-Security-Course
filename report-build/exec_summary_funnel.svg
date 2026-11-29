@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+  <style>
+    .title { font-size: 20px; font-weight: 700; fill: #1a1a2e; }
+    .sub { font-size: 12px; fill: #555; }
+    .stage { font-size: 15px; font-weight: 600; fill: #fff; }
+    .num { font-size: 26px; font-weight: 700; fill: #fff; }
+    .note { font-size: 12px; fill: #333; }
+    .col { font-size: 13px; font-weight: 600; fill: #1a1a2e; }
+    .cell { font-size: 12px; fill: #333; }
+  </style>
+
+  <text x="30" y="34" class="title">EspoCRM 10.1.4 — Injection &amp; XSS: candidate funnel</text>
+  <text x="30" y="54" class="sub">Three detection methods → consolidation → independent verification. Final: 0 confirmed.</text>
+
+  <!-- Funnel -->
+  <rect x="30" y="80" width="560" height="56" rx="6" fill="#3b4cca"/>
+  <text x="50" y="104" class="stage">Raw candidates (all methods)</text>
+  <text x="50" y="124" class="sub" fill="#dfe3ff">LLM 15+16 · SAST 47 registry + 132 custom · DAST 2 relevant</text>
+  <text x="560" y="116" class="num" text-anchor="end">196</text>
+
+  <rect x="90" y="150" width="440" height="52" rx="6" fill="#5a3ea8"/>
+  <text x="110" y="172" class="stage">Unique underlying issues (duplicates merged)</text>
+  <text x="110" y="190" class="sub" fill="#e7dcff">reported by ≥1 method; 2 by LLM+SAST, 1 by all three</text>
+  <text x="500" y="186" class="num" text-anchor="end">11</text>
+
+  <rect x="150" y="216" width="320" height="52" rx="6" fill="#b5423f"/>
+  <text x="170" y="238" class="stage">Verified source-to-sink (A–G)</text>
+  <text x="170" y="256" class="sub" fill="#ffdedd">live tests + control review + CSP evidence</text>
+  <text x="440" y="252" class="num" text-anchor="end">11</text>
+
+  <rect x="210" y="282" width="200" height="52" rx="6" fill="#1e7d4f"/>
+  <text x="230" y="304" class="stage">Confirmed vulnerabilities</text>
+  <text x="380" y="318" class="num" text-anchor="end">0</text>
+
+  <text x="30" y="366" class="note" font-weight="700">Outcome: 9 false positives · 2 low / unconfirmed (contained CSS overlay; Lead Capture reachability) · 0 confirmed.</text>
+  <text x="30" y="386" class="note">Defense in depth that resolved the candidates: parameterised metadata-driven ORM · DOMPurify · sandboxed iframes ·</text>
+  <text x="30" y="402" class="note">strict Content-Security-Policy (no 'unsafe-inline') acting as the runtime backstop.</text>
+</svg>

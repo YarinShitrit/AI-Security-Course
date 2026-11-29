@@ -1,0 +1,28 @@
+EspoCRM 10.1.4 — raw request/response evidence (local lab, admin session)
+Captured: 2026-11-29T12:21:49Z   Host: http://localhost:8080
+All requests are read-only GETs against the local Docker instance.
+========================================================================
+--- CONTROL: valid orderBy (baseline) ---
+{"total":5,"list":[{"id":"7906dc01308dc391d","name":"Umbrella Labs","createdById":"923d736656e1467d9","assignedUserId":null,"isStarred":false},{"id":"c8fc6a3691a842f6c","name":"O'Brien & Sons","createdById":"923d736656e1467d9","assignedUserId":null,"isStarred":false},{"id":"54f65402cafce3eea","name":"Initech","createdById":"923d736656e1467d9","assignedUserId":null,"isStarred":false}]}
+[http_code=200 time_total=0.283013s]
+
+--- PROBE 1: where[0][attribute]=SLEEP(2)  (expect 400, attribute rejected) ---
+REQUEST: GET /api/v1/Account?where[0][type]=equals&where[0][attribute]=SLEEP(2)&where[0][value]=1
+[http_code=400 time_total=0.278228s]
+HTTP/1.1 400 Bad Request
+X-Status-Reason: Not existing attribute 'SLEEP(2)' in where.
+BODY: 
+
+--- PROBE 2: orderBy with SQL metacharacters  (expect 400) ---
+REQUEST: GET /api/v1/Account?orderBy=name; DROP TABLE account--
+[http_code=400 time_total=0.267899s]
+HTTP/1.1 400 Bad Request
+X-Status-Reason: Order by non-existing field 'name; DROP TABLE account--'.
+
+--- PROBE 3: textFilter with quote + timing payload  (expect 200, 0 rows, no delay = bound param) ---
+REQUEST: GET /api/v1/Account?textFilter=Globex' AND SLEEP(2)-- -
+[http_code=200 time_total=0.244490s]
+HTTP/1.1 200 OK
+BODY: {"total":0,"list":[]}
+NOTE: time_total ~0.3s (no 2s delay) and total=0 (not all rows) => value is bound, not concatenated.
+

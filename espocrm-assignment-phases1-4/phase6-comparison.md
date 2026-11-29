@@ -17,13 +17,15 @@ One row per unique underlying issue (duplicates merged across tools). "Yes" = th
 | F7 | Stored XSS (Lead Capture, unauth) | Yes | No | No | False positive / Unconfirmed |
 | F8 | Reflected XSS (entry-point pages) | Yes | No | No | False positive |
 | F9 | OS Command Injection (`Pusher.php`) | No | Yes | No | False positive |
+| F10 | XSS (Handlebars `SafeString` helpers) | Yes | Yes | No | False positive |
+| F11 | DOM XSS (lead-capture `redirectUrl`) | Yes | Yes | No | False positive |
 
-Only **F5** was reported by all three approaches; **F6** by LLM+SAST; everything else by a single approach.
+Only **F5** was reported by all three approaches; **F6, F10 and F11** by LLM+SAST; everything else by a single approach.
 
 ## 8.2 Required discussion (the eleven questions from §8.2)
 
 **1. Which approach identified the largest number of confirmed vulnerabilities?**
-None did — there were **zero confirmed** exploitable injection/XSS vulnerabilities in the investigated components. Measured instead by *useful, correctly-located candidates that advanced the investigation*, the **LLM** led: it raised 8 of the 9 unique issues and was the only approach to produce real source-to-sink reasoning across the PHP ORM and the client layer.
+None did — there were **zero confirmed** exploitable injection/XSS vulnerabilities in the investigated components. Measured instead by *useful, correctly-located candidates that advanced the investigation*, the **LLM** led: it raised 10 of the 11 unique issues and was the only approach to produce real source-to-sink reasoning across the PHP ORM and the client layer.
 
 **2. Which approach produced the largest number of false positives?**
 In absolute count, **SAST (Semgrep)**: its registry packs produced 47 hits, all outside the web application (build scripts, CI, CLI installers), and the custom rules produced 132 sink matches, almost all benign. **DAST (ZAP)** produced one misleading High ("Persistent XSS" on a JSON response that no browser parses as HTML). The **LLM** produced fewer raw false positives and, importantly, labelled most of its own candidates as "suspicious / needs verification" rather than asserting them — but it did make factual errors (e.g. Experiment A's TCPDF claim, wrong on EspoCRM 10 which uses dompdf).

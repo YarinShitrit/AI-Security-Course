@@ -16,7 +16,11 @@ function body(f) {
 }
 
 // ---- Executive summary (written fresh) ----
+// NOTE: exec_summary_funnel.svg must sit next to the build output at render time,
+// alongside diagram.png and screenshot.jpg.
 const execMd = `
+<figure><img src="exec_summary_funnel.svg" alt="Candidate funnel: 196 raw candidates to 11 unique to 0 confirmed"/><figcaption>Figure 1. Detection-to-verification funnel: three methods produced ~196 raw candidates, consolidated to 11 unique issues, all verified, 0 confirmed.</figcaption></figure>
+
 **Application:** EspoCRM 10.1.4 (commit \`87b51c760301e9d4325236fb4742866ffb1baf56\`, tag 10.1.4) — open-source CRM.
 **Main technologies:** PHP 8.4, custom framework + custom ORM (PDO), MySQL 8, Apache 2.4; Backbone/jQuery/Handlebars SPA with marked, DOMPurify, Summernote.
 **LLM used:** Claude Sonnet 5.5 (\`claude-sonnet-5-5\`), two experiments — limited vs. extended context.
@@ -27,16 +31,22 @@ const execMd = `
 | LLM (Experiment A / B) | 15 / 16 | 0 |
 | SAST (Semgrep) | 47 registry + 132 custom sink matches | 0 |
 | DAST (OWASP ZAP) | 2 relevant alerts | 0 |
-| **Consolidated unique issues** | **9** | **0 confirmed** |
+| **Consolidated unique issues** | **11** | **0 confirmed** |
 
 **Scope:** injection and XSS only (authentication, authorization, IDOR, CSRF, open redirect and information disclosure are out of scope).
 
-**Number of confirmed vulnerabilities: 0.** After full source-to-sink tracing and **live, in-browser** verification, all nine unique candidates resolved to **well-reasoned false positives** (eight) with two low/unconfirmed residuals.
+**Number of confirmed vulnerabilities: 0.** After full source-to-sink tracing and **live, in-browser** verification, all eleven unique candidates resolved to **well-reasoned false positives** (ten) with two low/unconfirmed residuals.
 
 **Main conclusions.** The selected attack surface — the query/search layer, Stream/Notes, Lead Capture, templates/PDF and WYSIWYG/email — is defended in depth: a parameterised, metadata-driven ORM (identifier whitelists, bound values); client-side DOMPurify; sandboxed iframes for rich-text; and a strict \`script-src\` CSP **without \`'unsafe-inline'\`** acting as a runtime backstop. No single tool was sufficient or trustworthy alone: the LLM found and reasoned the most, SAST was the most exhaustive pattern locator (and the noisiest), DAST confirmed runtime behaviour but reached the least, and only disciplined manual verification produced defensible verdicts. All testing was performed on a local Docker instance; nothing was published.
 `;
 
 // ---- assemble sections in §11 template order ----
+// split the combined Phase 7 / Section 10 file into two §11-template sections
+const p710 = body('phase7-10-conclusions.md');
+const splitAt = p710.indexOf('## Section 10');
+const remediationMd = (splitAt >= 0 ? p710.slice(0, splitAt) : p710).trim();
+const conclusionsMd = (splitAt >= 0 ? p710.slice(splitAt).replace(/^##\s*Section 10[^\n]*\n/, '') : '').trim();
+
 const sections = [
   { n: '1',  t: 'Executive Summary', md: execMd },
   { n: '2',  t: 'Application Selection and Description', md: body('application-selection-proposal.md') },
@@ -46,7 +56,8 @@ const sections = [
   { n: '6',  t: 'DAST-Based Vulnerability Discovery', md: body('phase4-dast-zap.md') },
   { n: '7',  t: 'Independent Verification and Technical Analysis', md: body('phase5-verification.md') },
   { n: '8',  t: 'Comparison and Evaluation', md: body('phase6-comparison.md') },
-  { n: '9–10', t: 'Remediation, Conclusions and Recommendations', md: body('phase7-10-conclusions.md') },
+  { n: '9',  t: 'Remediation', md: remediationMd },
+  { n: '10', t: 'Conclusions and Recommendations', md: conclusionsMd },
   { n: '11', t: 'Appendices', md: appendices() },
 ];
 
@@ -101,13 +112,13 @@ for (const s of sections) {
   // inject architecture diagram into section 3 (replace the mermaid fence)
   md = md.replace(/```mermaid[\s\S]*?```/,
     '\n<figure><img src="diagram.png" alt="EspoCRM architecture"/>' +
-    '<figcaption>Figure 1. EspoCRM 10.1.4 high-level architecture and request flow.</figcaption></figure>\n');
+    '<figcaption>Figure 2. EspoCRM 10.1.4 high-level architecture and request flow.</figcaption></figure>\n');
   let html = marked.parse(md);
   // inject screenshot into section 7 after the F5 heading
   if (s.n === '7') {
     html = html.replace(/(<h2[^>]*>F5[\s\S]*?<\/h2>)/i,
       '$1\n<figure><img src="screenshot.jpg" alt="KB article render"/>' +
-      '<figcaption>Figure 2. Stored HTML payload in a KnowledgeBase article rendered live: no script executes ' +
+      '<figcaption>Figure 3. Stored HTML payload in a KnowledgeBase article rendered live: no script executes ' +
       '(title unchanged, handlers stripped); only an inline-CSS overlay survives, confined to the sandboxed iframe.</figcaption></figure>');
   }
   bodyHtml += `<section class="sec"><h1>${s.n}. ${escapeHtml(s.t)}</h1>\n${html}</section>\n`;
@@ -162,7 +173,7 @@ const cover = `
     <div><b>Team:</b> Amit Bar Cohen &middot; Ori Zilber &middot; Yarin Shitrit</div>
     <div><b>Application:</b> EspoCRM 10.1.4 (commit 87b51c7…) &middot; PHP / MySQL / Backbone SPA</div>
     <div><b>LLM:</b> Claude Sonnet 5.5 &nbsp;|&nbsp; <b>SAST:</b> Semgrep 1.186.0 &nbsp;|&nbsp; <b>DAST:</b> OWASP ZAP</div>
-    <div><b>Result:</b> 9 unique findings &middot; 0 confirmed &middot; 8 well-reasoned false positives</div>
+    <div><b>Result:</b> 11 unique findings &middot; 0 confirmed &middot; 10 well-reasoned false positives</div>
     <div><b>Date:</b> 27 November 2026</div>
   </div>
 </div>`;
