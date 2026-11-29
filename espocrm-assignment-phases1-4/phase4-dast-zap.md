@@ -62,7 +62,7 @@ ZAP's traditional spider/AJAX spider were **not** used, because EspoCRM's HTML p
     - **However**, a CSS payload (`position:fixed !important` full-screen overlay plus a `<style>` tag) **did pass through** into the rendered output. This confirms the style-filter bypass flagged independently by both LLM experiments (A-F3 / B-F7) and Semgrep's custom-rule triage (Phase 3 §5, item 2): it is a UI-redress / CSS-injection issue, not script execution.
   - **Stream Note post** (same class of payload, including a `javascript:`-style Markdown link): rendered fully escaped, link stripped — safe, consistent with Phase 2's "likely false positive for script execution" conclusion on the mention/Markdown path (candidate F5/F8 in the two LLM reports).
 - **Classification:** **Likely false positive as reported** (the API response itself isn't an XSS sink). **The underlying concern is confirmed but mitigated for the paths tested**: HTML is stored unsanitized server-side, but DOMPurify neutralizes script on the two render paths we checked (KB article detail, Stream note). The CSS/style bypass is a real, lower-severity finding (UI redress), already identified by the LLM/SAST passes and now confirmed live.
-- **Not completed:** the single highest-priority candidate from Phase 2/3 — the `wysiwyg.ts` `htmlToPlain()` sink reached by unchecking "Is HTML" on an Email/WYSIWYG field in edit mode — was not run to completion in this session (the interactive browser step was stopped before finishing). **This remains an open, unverified item** and should be tested manually by the team before the report claims the WYSIWYG path is safe. Steps to do it: create/open an HTML-body Email containing an `<img src=x onerror=...>` payload in edit mode, toggle "Is HTML" off, and check whether the handler fires before any sanitized value overwrites the model.
+- **Resolved in Phase 5 (live):** the `wysiwyg.ts` `htmlToPlain()` sink was tested in the browser — an HTML Email with a stored `<img src=x onerror=...>` body was opened in edit mode and "Is HTML" toggled off; no script executed (`window.__xss_toggle` = `undefined`, inline handler CSP-blocked). See §7 F6 and `phase5/evidence/htmltoplain_toggle_poc.md`.
 
 ### 4.2 "Cross-Domain Misconfiguration" — `POST /api/v1/LeadCapture/:apiKey` (plugin 10098)
 - **What ZAP found:** the response carries `Access-Control-Allow-Origin: *`.
@@ -75,7 +75,7 @@ ZAP's traditional spider/AJAX spider were **not** used, because EspoCRM's HTML p
 | `where`/`orderBy`/`textFilter` SQL expression paths | Suspicious → later ruled likely-false-positive (strict access control confirmed) | No sink reachable from source alone | **No alert** across 56 authenticated requests with populated `where`, `orderBy`, `textFilter`, `select` params | — |
 | Stream Note Markdown/mention XSS | Likely false positive for script execution | N/A | Not separately alerted | **Confirmed safe** — payload rendered fully escaped |
 | KnowledgeBase / WYSIWYG stored HTML → DOMPurify | Suspicious (gaps in moderate-sanitize mode) | Flagged C2 (editor/email paths) | **Flagged (persistent XSS, on the raw JSON, not the rendered page)** | **Script execution: not reproduced** (DOMPurify held). **CSS/style bypass: confirmed** |
-| `wysiwyg.ts` `htmlToPlain` DOM sink | **Top candidate, both experiments** | Flagged (C2) | Not reachable by ZAP (requires a UI toggle action, not a single HTTP request) | **Not completed — open item** |
+| `wysiwyg.ts` `htmlToPlain` DOM sink | **Top candidate, both experiments** | Flagged (C2) | Not reachable by ZAP (requires a UI toggle action) | **Verified live in Phase 5 — false positive** |
 | Lead Capture public write → stored XSS | Suspicious, path incomplete | — | **No stored-XSS alert raised** against the public LeadCapture endpoints themselves | Not separately re-tested beyond the KB/Note checks above |
 | Entry-point pages (Unsubscribe, EventConfirmation, CampaignUrl) | Suspicious, missing view files | — | **No alert** | Not manually tested |
 | `Pusher.php` command injection | Not analyzed (file not provided) | Likely false positive (input is character-whitelisted) | Not tested (WebSocket server not exercised by HTTP-based ZAP scan) | — |
@@ -89,7 +89,7 @@ ZAP's traditional spider/AJAX spider were **not** used, because EspoCRM's HTML p
 - [x] Relevant alerts table (§3)
 - [x] Manual investigation of relevant alerts (§4)
 - [x] Comparison with LLM and SAST findings (§5)
-- [ ] **Open:** manual verification of the `wysiwyg.ts htmlToPlain` toggle (§4.1) — still to be done before final conclusions on that candidate
+- [x] Manual verification of the `wysiwyg.ts htmlToPlain` toggle — done live in Phase 5 (see §7 F6)
 - [ ] **Open:** the Unsubscribe/EventConfirmation/CampaignUrl entry points were seeded to ZAP but not separately hand-verified in the browser
 
 ## 7. Post-test cleanup
