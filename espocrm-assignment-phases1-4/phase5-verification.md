@@ -7,7 +7,7 @@
 
 > **Ground rule (per instructor, 2026-11-27):** every "suspicious point" from Phases 2–4 is treated **only as a direction for investigation**. A finding is reported as *Confirmed* only with a full path from an externally controlled source to a **live demonstration**, and for XSS only with **actual execution observed in a real browser**. A well-reasoned *False Positive* / *Unconfirmed* is graded equally — so the emphasis below is the reasoning and the evidence, not the verdict.
 
-The three discovery passes (LLM / SAST / DAST) collectively produced the candidate set reduced below to **9 unique underlying issues** (duplicates across tools merged). Each is verified with the A–G procedure from §7.1 of the brief: (A) locate code, (B) input source, (C) data flow, (D) existing protections, (E) exploitability, (F) controlled test, (G) classification.
+The three discovery passes (LLM / SAST / DAST) collectively produced the candidate set reduced below to **11 unique underlying issues** (duplicates across tools merged). Each is verified with the A–G procedure from §7.1 of the brief: (A) locate code, (B) input source, (C) data flow, (D) existing protections, (E) exploitability, (F) controlled test, (G) classification.
 
 ---
 
@@ -81,13 +81,13 @@ This is the single strongest candidate from all three passes, so it received the
   - **Script XSS → FALSE POSITIVE**, defended in depth three times over (DOMPurify + iframe sandbox + CSP). ZAP's "Persistent XSS (40014)" alert fired on the *raw JSON API response* (`Content-Type: application/json`, never parsed as HTML by a browser) and is itself a false positive as reported.
   - **CSS injection / UI-redress → UNCONFIRMED (low).** Inline styles pass the sanitiser, but the sandboxed-iframe containment means we could **not** demonstrate a meaningful clickjacking/redress impact on the real UI. Reported honestly as a suspicious-but-contained pattern rather than inflated to Confirmed.
 
-## F6 — `htmlToPlain` detached-node DOM sink (LLM A/B top DOM candidate, SAST C2/C3; left OPEN at end of Phase 4)
+## F6 — `htmlToPlain` detached-node DOM sink (LLM A/B top DOM candidate, SAST C2/C3; verified live in Phase 5)
 
 - **A. Code:** `client/src/views/fields/wysiwyg.ts:822-824` — `const div = document.createElement('div'); div.innerHTML = html;` then reads `textContent` only. Variants: `views/email/record/compose.js:112,286`, `helpers/misc/mailto.js:148`, `views/email/fields/body.js:271` (`$('<div>').html(x).text()`).
 - **B. Source:** the field's current model value when a user toggles **"Is HTML" off** in edit mode (`wysiwyg.ts:232`), or on fetch of an HTML email body. For an attacker→victim path the HTML would originate from an inbound/replied email body.
 - **C. Flow:** stored/inbound HTML → `model.get(name)` → `htmlToPlain` → `innerHTML` on a **detached** `div` → `textContent` extracted.
-- **D/E. Live test** (`browser_poc_results.md`): running the exact sink code with `<img src=x onerror=…>` — the inline `onerror` **did not fire** (CSP blocks inline handlers, proven even for attached nodes), and the function never inserts the node into the document nor returns HTML (only `textContent`). The jQuery `$('<div>').html()` variant behaved identically (jQuery removes `<script>`; the img inline handler is CSP-blocked).
-- **G. Classification: FALSE POSITIVE.** The sink extracts text only, the node is detached, and the one execution vector it could theoretically enable (inline event handler) is removed by the application CSP. This closes the Phase 4 open item.
+- **D/E. Live test** (`htmltoplain_toggle_poc.md`, screenshot `htmltoplain_toggle_broken_image.jpg`): an HTML Email (id `ab5fe5019f299fa8b`) was created via the API with the body `<img src=x onerror="window.__xss_toggle=1">` stored **raw** (server confirmed — stored-XSS precondition real). The email was opened in edit mode and **"Is HTML" was toggled off in the browser**, firing the real `htmlToPlain` path. Result: `window.__xss_toggle` → **`undefined`** — the `<img>` attempted to load and failed (broken-image icon) but the inline `onerror` **did not fire**. Blocked by the application CSP (no `'unsafe-inline'`); `htmlToPlain` also reads only `textContent` from a detached node. The jQuery `$('<div>').html()` variant behaves identically.
+- **G. Classification: FALSE POSITIVE**, now confirmed by **live in-browser execution** (not code-only). The sink extracts text only, the node is detached, and the one execution vector it could theoretically enable (inline event handler) is removed by the CSP. **This closes the single open item carried from Phase 4.**
 
 ## F7 — Unauthenticated Lead Capture → stored data (LLM B-F11, flow F7)
 
@@ -111,11 +111,31 @@ This is the single strongest candidate from all three passes, so it received the
 - **D/E. Protections:** every interpolated value is `escapeshellarg`-quoted; the command template is not attacker-controlled; the WebSocket daemon is a separate optional service (not exercised over HTTP, and not enabled by default in our Docker setup). Phase 1's grep found no other HTTP-reachable shell sink.
 - **G. Classification: FALSE POSITIVE.** Shell metacharacters in any attacker-influenced value are escaped; this is the textbook "dangerous-looking sink, safe input" case.
 
+## F10 — Unescaped Handlebars `SafeString` helpers (`var`, `img`; PHP `file`/`imageTag`/`checkboxTag`) (LLM A-F4/B-F14 + A-F7/B-F9, SAST C4/C8)
+
+- **A. Code:** client `client/src/view-helper.js:352` (`img` → `new Handlebars.SafeString('<img src="img/${img}">')`) and `:380` (`var` → `new Handlebars.SafeString(context[name])`); server `Core/Htmlizer/Htmlizer.php:348` (`file`), `:395` (`imageTag`), `:581` (`checkboxTag`) — each returns a `SafeString` built from a non-literal, bypassing Handlebars' automatic HTML escaping.
+- **B. Source:** the helper arguments. The concern is whether a *template* ever passes attacker-controlled data (a record field, a URL) into one of these helpers.
+- **C. Flow:** template invocation → helper argument → `SafeString` → rendered HTML (browser DOM for the client helpers; email/PDF HTML for the PHP helpers).
+- **D. Protections / actual argument values:** every `var` call site in the shipped templates is of the form `{{var <keyName> ../this}}` (verified by grep: `{{var key ../this}}`, `{{var name ../this}}`, `{{var viewKey ../this}}`, `{{var id ../this}}`, …); the helper returns `context[name]`, where `context` is the view's **internal rendering data** and the value is a framework-generated **sub-view placeholder id** (e.g. `view123`), not a user record field. No shipped template passes a record field to `{{img}}` (static icon names only; value confined to the `src="img/…"` prefix). The PHP helpers run only inside **admin-authored** Email/PDF templates; `barcodeImage` (`:480`) URL-encodes its output.
+- **E. Exploitability:** to exploit, an attacker would need to control the **template source** (to write `{{var someUserField record}}` or `{{imageTag width=someField}}`), which is an admin/privileged capability. No shipped template feeds user-controlled data to any of these helpers; even the client `var` output is an internal view id, not record content. The CSP additionally blocks any inline handler such HTML might carry.
+- **F. Controlled test:** static — reviewed every `{{var}}`/`{{img}}` call site in `client/res/templates` and `client/modules/*/res/templates`; none passes a record attribute. The PHP helpers require template-edit (admin) rights, outside the normal-user threat model.
+- **G. Classification: FALSE POSITIVE.** The helpers are unescaped by design, but no attacker-controlled data reaches them through a shipped template; abuse requires template-authoring (admin) rights. *Optional hardening:* HTML-escape the output of `var`/`img`; restrict Email/PDF template authoring.
+
+## F11 — `document.location.href = result.redirectUrl` in the public lead-capture form (LLM A-F14, SAST C5)
+
+- **A. Code:** `client/src/views/lead-capture/form.js:229` — `document.location.href = result.redirectUrl;`.
+- **B. Source:** `result.redirectUrl` is returned by the server (`Tools/LeadCapture/CaptureService.php:115` → `FormResult.redirectUrl` → `Api/PostForm.php:57`); its value is the LeadCapture's **`formSuccessRedirectUrl`** configuration field.
+- **C. Flow:** admin-configured `formSuccessRedirectUrl` → stored on the LeadCapture entity → returned to the public form after a successful submit → assigned to `document.location.href`.
+- **D. Protections:** `formSuccessRedirectUrl` is declared **field `type: url`** (`audited: true`) in `entityDefs/LeadCapture.json` (not a free-text field); the value is **admin/privileged-controlled** — the public visitor cannot influence it; and the live **CSP** (`script-src 'self' 'nonce-…'`, no `'unsafe-inline'`) blocks navigation to a `javascript:` URL.
+- **E. Exploitability:** the only actor who can place a `javascript:` payload is someone who already administers the LeadCapture configuration, not an external attacker — and the `javascript:` vector is additionally CSP-blocked. The remaining effect (navigating a visitor to an arbitrary URL) is an **open redirect**, explicitly out of scope.
+- **F. Controlled test:** static — traced source (admin config field, `type: url`) to sink; the live CSP (captured in `evidence/csp_header.txt`) blocks `javascript:` navigation. No normal-user path sets the value.
+- **G. Classification: FALSE POSITIVE** (for XSS). The sink value is admin-controlled and the `javascript:` vector is CSP-blocked; the residual open-redirect concern is out of scope. *Optional hardening:* validate the scheme (`http`/`https` only) server-side on the `url` field and client-side before the assignment.
+
 ---
 
 ## §7.3 Evidence summary
 
-All code citations were re-checked against the locked checkout (`espocrm-src/`, commit `87b51c7…`). Live request/response logs, browser-console probe results and a screenshot are in `phase5/evidence/`. The test instance was seeded only with throwaway records; no production system was touched; nothing is published, and any genuine issue would be reported to the EspoCRM maintainers first (none of the nine rose to that bar).
+All code citations were re-checked against the locked checkout (`espocrm-src/`, commit `87b51c7…`). Live request/response logs, browser-console probe results and a screenshot are in `phase5/evidence/`. The test instance was seeded only with throwaway records; no production system was touched; nothing is published, and any genuine issue would be reported to the EspoCRM maintainers first (none of the eleven rose to that bar).
 
 ## §7.4 Consolidated verification table
 
@@ -132,5 +152,7 @@ Each row carries every field the §11 template asks for per finding: reported-by
 | F7 | Unauthenticated Lead Capture store | Stored XSS | LLM | **False positive for XSS / Unconfirmed** (converges on defended sinks) | None demonstrated — data renders through F4/F5-defended sinks | (Defence in depth) server-side HTML sanitisation on write |
 | F8 | Public entry-point pages | Reflected XSS | LLM | **False positive** (params are DB keys, not reflected) | None — no attacker value reaches HTML output | None required |
 | F9 | `Pusher.php` shell command | OS cmd inj. | SAST | **False positive** (`escapeshellarg`, server-side template) | None — values shell-escaped; template server-controlled; WS daemon optional | None required; keep `escapeshellarg` on every interpolated value |
+| F10 | Handlebars `SafeString` helpers (`var`/`img`; PHP `file`/`imageTag`/`checkboxTag`) | XSS (template) | LLM + SAST | **False positive** (no shipped template passes user data; abuse needs admin template rights) | None under the normal-user model | None required; (hardening) HTML-escape `var`/`img` output |
+| F11 | Lead-capture `redirectUrl` → `location.href` | DOM XSS | LLM + SAST | **False positive** (admin-set `url` field; `javascript:` CSP-blocked) | None for XSS; residual open-redirect is out of scope | None required; (hardening) restrict scheme to `http`/`https` |
 
-**Net result:** 0 confirmed exploitable injection/XSS vulnerabilities in the components investigated. Eight well-reasoned false positives, two low/unconfirmed residuals (CSS passthrough in sandboxed iframe; Lead Capture reachability). Per the rubric, the value of this phase is the verified source-to-sink reasoning and the live evidence for each verdict, not a vulnerability count — and the result itself is a meaningful finding: EspoCRM 10.1.4 defends this attack surface with parameterised ORM access, metadata-driven identifier whitelists, client-side DOMPurify, sandboxed iframes for rich-text, and a strict (`no unsafe-inline`) CSP acting as a backstop.
+**Net result:** 0 confirmed exploitable injection/XSS vulnerabilities in the components investigated. Ten well-reasoned false positives, two low/unconfirmed residuals (CSS passthrough in sandboxed iframe; Lead Capture reachability). Per the rubric, the value of this phase is the verified source-to-sink reasoning and the live evidence for each verdict, not a vulnerability count — and the result itself is a meaningful finding: EspoCRM 10.1.4 defends this attack surface with parameterised ORM access, metadata-driven identifier whitelists, client-side DOMPurify, sandboxed iframes for rich-text, and a strict (`no unsafe-inline`) CSP acting as a backstop.

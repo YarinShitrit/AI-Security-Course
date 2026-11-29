@@ -14,7 +14,7 @@
 | SAST tool | Semgrep Community Edition 1.186.0 (registry packs + 6 custom rules) |
 | DAST tools | OWASP ZAP 2.17.0 (automation framework), manual browser testing |
 | Findings reported (candidates) | LLM ~15/experiment; SAST 47 registry + 132 custom sink matches; DAST 2 relevant alerts → **9 unique underlying issues** |
-| **Confirmed vulnerabilities** | **0** (8 well-reasoned false positives, 2 low/unconfirmed residuals) |
+| **Confirmed vulnerabilities** | **0** (10 well-reasoned false positives, 2 low/unconfirmed residuals) |
 | Main conclusion | The selected attack surface is defended in depth (parameterised ORM + metadata whitelists + DOMPurify + sandboxed iframes + strict `no-unsafe-inline` CSP). No single tool was sufficient; only live human verification produced defensible verdicts. |
 
 Scope was restricted to **injection and XSS only** (auth/authz/IDOR excluded). All work was done on a local Docker instance; nothing was published.
